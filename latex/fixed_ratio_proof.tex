@@ -1,0 +1,1286 @@
+\section{The arithmetic Fourier energy}\label{sec:fourier-energy}
+
+The valuation-gap lemma (Lemma~\ref{lem:valuation-gap-scales})
+also supplies the scale count for individual orbits in
+Section~\ref{sec:individual-orbits}.
+
+\subsection{Proof sketch in base 4/3}\label{sec:energy-sketch}
+
+For survival on \(\{0,1\}\), the normalized Fourier coefficient
+has modulus \(\prod_j|\cos(\pi x_j^{(L)}(f))|
+\le\exp(-\pi^2\mathcal E_L(f)/2)\). To sum over an exponentially
+wide band we count frequencies of small energy.
+
+Let \(Z\) be uniform on such a set with energies at most \(v\ge1\),
+so \(H(Z)\) is the logarithm of its size. Read the ternary digits
+from low to high and predict each by its conditional mode. Let
+\(p_j\) be its conditional error probability. Predicting a centered
+increment of zero modulo \(3\) can fail only at a nonzero increment,
+where an adjacent phase has modulus \(\ge1/7\). Since the next digit
+determines the increment modulo \(3\) bijectively given the prefix,
+the modal predictor satisfies \(\sum_j\mathbb E p_j=O(v)\).
+
+\smallskip
+\noindent\emph{Superposing frequencies.}
+The partition-sum estimate in Lemma~\ref{lem:fixed-pressure}
+gives the Gibbs bound \(\beta_{\mathrm G} v+\varepsilon_{\mathrm G} k+O(1)\)
+for the entropy on a band of width \(3^{\Delta k}\), with
+\(\varepsilon_{\mathrm G}/\Delta\to0\) as \(\Delta\to0\) at fixed
+\(\beta_{\mathrm G}>0\). To amortize the \(\varepsilon_{\mathrm G} k\) term,
+take \(t=\lceil\varepsilon_{\mathrm G} k/(\beta_{\mathrm G}v)\rceil\) independent
+copies \(Z_i\) of \(Z\). At depth \(K=k+w_*\), where
+\(w_*\asymp\Delta k\), form
+\[
+ Z_{\mathrm{sum}}=\sum_{i=1}^t\sigma_i 4^{w_*-u_i}3^{u_i}Z_i .
+\]
+The shift \(u_i\) is uniform on \(\{0,\ldots,w_*\}\).
+The powers of \(4\) and \(3\) align the phases of \(Z_i\)
+with positions \(u_i+1,\ldots,u_i+k\). Independent random
+signs \(\sigma_i\) cancel cross terms in the expected squared
+loss, giving total expected energy at most \(t(v+o(1))\).
+Taking the input band sufficiently narrow keeps \(Z_{\mathrm{sum}}\) in the
+band for the partition-sum estimate at depth \(K\). One
+application of the Gibbs bound, conditional on the shifts
+and signs, gives output entropy \(O(\beta_{\mathrm G}tv)\).
+
+The known input prefixes fix the carry at each output digit, so
+a single input error changes that digit modulo \(3\). The shifts
+spread each input's \(O(v)\) expected errors over \(\asymp\Delta k\)
+offsets. The expected sum of the other inputs' error probabilities
+at a given position is \(O(\varepsilon_{\mathrm G}/(\beta_{\mathrm G}\Delta))\).
+With \(\Delta\) small, isolated errors therefore give an output
+entropy lower bound of order \(t\sum_j\mathbb E p_j\).
+Dividing by \(t\) bounds the input error count by
+\(O(\beta_{\mathrm G}v)\). See Lemma~\ref{lem:fixed-prediction}.
+
+\smallskip
+\noindent\emph{Encoding rare errors.}
+An error of conditional probability \(p\) costs \(\log(1/p)\)
+when it occurs. Assign each rare error to a recording interval
+of length \(R\) with \(R\le p^{-1/4}\) and
+\(\log(1/p)\asymp\log R\). Three nested grids allow the error
+to lie in the first half of its assigned interval. Successive
+lengths in each grid satisfy \(R_{i+1}=R_i^8\).
+In each occupied interval, encode the first assigned error
+in the ordinary digit stream, then record the remaining errors
+as a list of positions and values with a stop symbol. Each
+list symbol costs \(\log(3R+1)\). Including the stop, the
+list costs at most half the original entropy cost of the
+rare digits assigned to the interval. The prefix code in
+Lemma~\ref{lem:fixed-entropy} thus reduces the entropy bound
+to controlling the cost of the first errors.
+
+\begin{figure}[ht]
+\centering
+\setlength{\unitlength}{1pt}
+\begin{picture}(294,86)
+ \put(15,65){\line(1,0){260}}
+ \put(15,61){\line(0,1){8}}
+ \put(275,61){\line(0,1){8}}
+ \put(121,73){\makebox(48,0){Parent \(I\)}}
+ \put(39,63){\rule{4pt}{4pt}}
+ \put(41,53){\makebox(0,0){\(j\)}}
+ \put(72,37){\line(1,0){32}}
+ \put(72,33){\line(0,1){8}}
+ \put(104,33){\line(0,1){8}}
+ \put(88,26){\makebox(0,0){\(I_1\)}}
+ \put(120,37){\line(1,0){32}}
+ \put(120,33){\line(0,1){8}}
+ \put(152,33){\line(0,1){8}}
+ \put(136,26){\makebox(0,0){\(I_2\)}}
+ \put(42,10){\rule{30pt}{2pt}}
+ \put(104,10){\rule{16pt}{2pt}}
+ \put(152,10){\rule{20pt}{2pt}}
+ \put(42,0){\makebox(0,0)[l]{\(j+1\)}}
+ \put(172,0){\makebox(0,0)[r]{\(j+h\)}}
+\end{picture}
+\caption{One grid, shown schematically. The parent has representative
+\(j\) and active children \(I_1,I_2\). The thick segments are the
+positions in its phase window outside the children.}
+\label{fig:recording-intervals}
+\end{figure}
+
+An error at digit \(j\) separates the realized frequency from
+any continuation through the predicted digit. Their difference
+is divisible by \(3^j\) and has a nonzero next digit. After
+removing the factor \(3^j\), Lemma~\ref{lem:deleted-separation}
+gives a logarithmic phase loss even with the child intervals
+deleted, when those deletions satisfy the lemma's size and count
+bounds. With a low-energy predicted continuation, the triangle
+inequality forces comparable loss on the realized continuation.
+Within each grid the retained positions in Figure~\ref{fig:recording-intervals}
+are disjoint across intervals. If all predicted continuations
+already have large loss, the proof instead bounds the expected
+cost using the energy on the more probable predicted event.
+An interval with too many children is paid for by a small fraction
+of its children's code costs. For more common errors the cost per
+error is bounded, so the first step controls their total cost.
+The proof also bounds the contribution from probabilities below
+\(k^{-2}\) directly. Choosing the coding parameters and then the
+prediction error bound yields \(H(Z)\le\varepsilon v\).
+
+Finally, the phase separation argument without deletions gives
+a lower bound of order \(G(k)\) for the minimum nonzero energy in
+the band. The entropy estimate bounds the number of frequencies
+in each energy layer, and summing from this minimum gives the
+Fourier bound in Theorem~\ref{thm:fourier-energy}.
+
+\subsection{Valuation gaps on geometric scales}
+
+\begin{lemma}[Valuation gaps on geometric scales]
+\label{lem:valuation-gap-scales}
+Let \(p\) be prime, \(J_q=J_0M_{\mathrm{geo}}^q\) with \(J_0>0\), \(M_{\mathrm{geo}}>1\),
+and let \(W(q)\in(\mathbb Q^\times)^r\) for a set of integer indices
+\(q\). Suppose that for \(i<j\) and all these \(q\),
+\[
+ cJ_q\le v_p(W_i(q))-v_p(W_j(q))\le CJ_q
+\]
+with \(0<c\le C\). Each proper rational subspace of \(\mathbb Q^r\)
+contains vectors from at most \(q_*\binom r2\) indices if
+\(M_{\mathrm{geo}}^{q_*}>C/c\) and \(q_*\) is a positive integer.
+\end{lemma}
+
+\begin{proof}
+Fix an integer relation \(\sum_i b_iW_i=0\), with \(b\ne0\),
+on the subspace. The minimum valuation of the nonzero
+terms is attained at least twice. Any minimizing pair \(i<j\)
+has \(v_p(b_j)-v_p(b_i)\in[cJ_q,CJ_q]\). Within each
+class of \(q\) modulo \(q_*\) these intervals are disjoint, so
+the pair can be used at most once in that class. Count the
+pairs and the classes.
+\end{proof}
+
+The bound in Lemma~\ref{lem:valuation-gap-scales} depends on the
+number of covering subspaces when summed over a cover.
+In particular it requires no height bound for the coefficients
+of their equations. For another application of quantitative
+subspace counts to digit changes, see Bugeaud and Evertse
+\cite[Theorem~3.1]{BugeaudEvertse}, who use a two-dimensional
+estimate for integer-base expansions of algebraic irrationals.
+
+\subsection{Phase separation with deleted intervals}
+
+\begin{lemma}\label{lem:deleted-separation}
+For every \(B_{\mathrm{sep}}>0\) there is an effective \(h_0(P,Q,B_{\mathrm{sep}})\) with the
+following property. Suppose \(Q\nmid u\), \(h\ge h_0(P,Q,B_{\mathrm{sep}})\),
+and \(\mathcal H\subset[1,h]\) is a union of at most \(B_{\mathrm{sep}}\log h\)
+intervals of integer positions with total cardinality at most \(h^{1/4}\).
+Then
+\[
+ \sum_{j\in[1,h]\setminus\mathcal H}|x_j^{(h)}(u)|^2\ge B_{\mathrm{sep}}\log h .
+\]
+When \(\mathcal H=\varnothing\), there is an effective \(b>0\)
+depending only on \(P,Q\) such that both the number of nonzero
+centered digits \(c_j(u)\), \(1\le j<h\), and the energy
+\(\mathcal E_h(u)\) are at least \(bG(h)\), for all effectively
+sufficiently large \(h\) and all \(Q\nmid u\).
+\end{lemma}
+
+\begin{proof}
+Write \(A_j=Q^j x_j^{(h)}(u)\) and \(Y_j=P^{h+1-j}A_j\).
+All \(A_j\) are nonzero since \(Q\nmid u\).
+A nonzero centered digit \(c_j\) entails
+\(\max(|x_j|,|x_{j+1}|)\ge1/(P+Q)\).
+Write \(\mathcal H\) as a disjoint union of \(I\) maximal intervals,
+and delete the edges with an endpoint in \(\mathcal H\).
+Let \(\nu\) be the number of undeleted nonzero edges. It is at most
+\(2(P+Q)^2\) times the energy on the retained positions.
+In \([\lceil\sqrt h\rceil,h)\) the undeleted zero edges form at most
+\(\nu+I+1\) intervals, with total uncovered length at most
+\(\nu+|\mathcal H|+I\). A deleted position interval of length \(a\)
+removes an edge interval of at most \(a+1\) edges.
+Whenever the actual centered digits \(c_j\) on every edge
+between consecutive pieces vanish, merge the pieces and fill
+the gap. This test includes edges deleted because they touch
+\(\mathcal H\). Each merge decreases the number of pieces.
+Here and below, an interval \([a,b)\) of zero edges means
+\(c_j=0\) for \(a\le j<b\), where edge \(j\) joins phase
+positions \(j\) and \(j+1\). The last edge, indexed by \(b-1\),
+therefore gives \(A_b=PA_{b-1}\). Iterating yields
+\(A_b=P^{b-a}A_a\), and \(Y_j\) is constant at the phase
+positions \(a,\ldots,b\). If \(t\) is the last nonzero edge between positions
+\(a<b\), then
+\[
+ \frac{Y_b-Y_a}{P^{h-t}}=\sum_{j=a}^t Q^jP^{t-j}c_j
+ \equiv Q^t c_t\not\equiv0\pmod P .
+\]
+Here \(0<|c_t|<P\) and \(\gcd(P,Q)=1\). Thus zero intervals
+separated by a nonzero edge have distinct constants.
+
+Choose an integer \(M_{\mathrm{geo}}\) with \((M_{\mathrm{geo}}-1)\log P>M_{\mathrm{geo}}\log Q\).
+Split at the points \(M_{\mathrm{geo}}^q\lceil\sqrt h\rceil\) up to \(h\).
+There are \(S\asymp_{M_{\mathrm{geo}}}\log h\) full scales. Write
+\([J_{\mathrm{sc}},M_{\mathrm{geo}}J_{\mathrm{sc}})\) for a full scale,
+with left endpoint \(J_{\mathrm{sc}}\).
+Splitting adds at most \(S\) pieces.
+The choice of \(M_{\mathrm{geo}}\) rules out an entirely zero full
+scale: otherwise \(1\le |A_{J_{\mathrm{sc}}}|
+\le Q^{M_{\mathrm{geo}}J_{\mathrm{sc}}}/
+(2P^{(M_{\mathrm{geo}}-1)J_{\mathrm{sc}}})<1\).
+This gives an elementary lower bound of order \(\log h\) for
+the nonzero digit count and, by the adjacent-phase bound above,
+for the energy. The following argument controls scales with
+several pieces, including after deletions.
+
+\smallskip
+\noindent\emph{Bounding scales with few pieces.}
+Fix an integer \(R_{\mathrm{sep}}\ge2\). We will bound the number of
+scales with at most \(R_{\mathrm{sep}}\) pieces by \(U_*(R_{\mathrm{sep}})\)
+under the size conditions given below. The bound depends only on
+\(P,Q,R_{\mathrm{sep}}\).
+Choose a rational \(\xi>0\) small enough that
+\[
+ (M_{\mathrm{geo}}-\xi)\log(P/Q)-(1+\xi)\log P>0 .
+\]
+If the uncovered length is at most \(\xi J_{\mathrm{sc}}\), at least two
+zero pieces are needed. Indeed a single interval \([a,b)\)
+would satisfy \(b\ge(M_{\mathrm{geo}}-\xi)J_{\mathrm{sc}}\), \(a\le(1+\xi)J_{\mathrm{sc}}\), whereas
+\(1\le |A_a|\le \tfrac12 Q^bP^{-(b-a)}\).
+
+Fix a prime \(p\mid P\), and put \(\alpha=v_p(P)\). Choose an integer \(T\) so large that
+\((\log_p P)(R_{\mathrm{sep}}+1)/T<\alpha/4\), with \(T\ll_{P,Q}R_{\mathrm{sep}}\).
+For a scale \([J_{\mathrm{sc}},M_{\mathrm{geo}}J_{\mathrm{sc}})\) with at most \(R_{\mathrm{sep}}\) pieces, put
+\(d_* = \xi J_{\mathrm{sc}}/((R_{\mathrm{sep}}+1)T^{R_{\mathrm{sep}}+1})\).
+One of the \(R_{\mathrm{sep}}+1\) disjoint ranges
+\([T^i d_*,T^{i+1}d_*)\), \(0\le i\le R_{\mathrm{sep}}\), contains no piece length.
+Write \([d,Td)\) for this range and discard pieces shorter
+than \(d\). Their total length is at most \(R_{\mathrm{sep}}d\).
+The initially uncovered length is at most \(d_*\) provided that
+\(\nu+|\mathcal H|+I\le\xi\sqrt h/((R_{\mathrm{sep}}+1)T^{R_{\mathrm{sep}}+1})\).
+The total uncovered length after discarding is at most
+\((R_{\mathrm{sep}}+1)d\le\xi J_{\mathrm{sc}}\); each retained interval has length at
+least \(Td\). Thus there are between \(2\) and \(R_{\mathrm{sep}}\)
+retained pieces, and each gap is at most \((R_{\mathrm{sep}}+1)d\).
+
+For these pieces \([a_i,b_i)\), \(1\le i\le s\), set
+\(g_i=a_{i+1}-b_i\) for \(i<s\),
+\(g_{\mathrm{tot}}=\sum_{i<s}g_i\), and \(z_i=A_{a_i}\).
+The zero edges give \(A_{b_i}=P^{b_i-a_i}z_i\), and the
+centered representative at phase position \(b_i\) satisfies
+\(|A_{b_i}|\le Q^{b_i}/2\). Hence
+\[
+ |z_i|\le \tfrac12 Q^{b_i}P^{-(b_i-a_i)} .
+\]
+Working modulo \(Q^{b_i}\) gives, for \(i<s\),
+\[
+ z_{i+1}=P^{a_{i+1}-a_i}z_i+Q^{b_i}C_i,\qquad
+ 0<|C_i|\le P^{a_{i+1}-b_i}.
+\]
+Indeed \(z_{i+1}\equiv P^{g_i}A_{b_i}\pmod{Q^{b_i}}\). Use
+\(|z_{i+1}|\le Q^{b_i+g_i}/2\) and \(|A_{b_i}|\le Q^{b_i}/2\).
+Distinct pieces in the same scale come from distinct merged intervals
+and have a nonzero edge between them. If \(C_i=0\), their
+constants \(Y_j\) would coincide.
+Put
+\[
+ W_0=P^{a_s-a_1}z_1,\qquad
+ W_i=P^{a_s-a_{i+1}}Q^{b_i}C_i \quad(1\le i<s).
+\]
+Use successive partial sums as linear forms at infinity
+and coordinates as forms at every prime dividing \(PQ\).
+The absolute product of all these forms is at most
+\[
+ Q^{b_s}P^{-(b_s-a_1-g_{\mathrm{tot}})}\le e^{-cJ_{\mathrm{sc}}}
+\]
+for a fixed \(c>0\).
+Indeed, write \(D_1=z_1\) and \(D_{i+1}=C_i\) for \(i<s\).
+The \(i\)-th partial sum is \(P^{a_s-a_i}z_i\) by telescoping
+the congruence recurrence. Its factor \(P^{a_s-a_i}\)
+cancels the corresponding coordinate factor at the primes
+dividing \(P\). The factors \(Q^{b_i}\) in \(W_i\) supply
+\(Q^{-\sum_{i<s}b_i}\) over the primes dividing \(Q\).
+Explicitly, the product of local absolute values is
+\[
+ \left(\prod_i |z_i|\right)Q^{-\sum_{i<s}b_i}
+ \prod_{p'\mid PQ}\prod_i |D_i|_{p'} .
+\]
+The final product is over the prime divisors \(p'\) of \(PQ\).
+Its factors are at most one because the \(D_i\) are nonzero
+integers. The centered bounds for \(z_i\) leave at most
+\(2^{-s}Q^{b_s}P^{-\sum_i(b_i-a_i)}\).
+Here \(\sum_i(b_i-a_i)=b_s-a_1-g_{\mathrm{tot}}\).
+For the last inequality use \(b_s\ge (M_{\mathrm{geo}}-\xi)J_{\mathrm{sc}}\) and
+\(a_1+g_{\mathrm{tot}}\le(1+\xi)J_{\mathrm{sc}}\).
+
+Since \(p\nmid Q\), all indices \(0\le i<s\) satisfy
+\(v_p(W_i)=\alpha(a_s-a_{i+1})+v_p(D_{i+1})\).
+For \(0\le i<s-1\), subtracting adjacent values gives
+\[
+ \alpha(b_{i+1}-a_{i+1}+g_{i+1})
+ +v_p(D_{i+1})-v_p(C_{i+1}) .
+\]
+Here \(v_p(D_{i+1})\ge0\) and
+\(v_p(C_{i+1})\le g_{i+1}\log_p P+\log_p2\).
+Use \(b_{i+1}-a_{i+1}\ge Td\) and \(g_{i+1}\le(R_{\mathrm{sep}}+1)d\).
+The choice of \(T\) bounds the contribution \(g_{i+1}\log_p P\)
+by \(\alpha Td/4\). The adjacent difference is therefore at
+least \(\alpha Td/2\) once \(\log_p2\le\alpha Td_*/4\).
+The same lower bound holds for every ordered pair by summing
+the adjacent differences.
+Dividing \(W\) by its coordinate gcd \(g\) to get \(W'\)
+preserves the valuation differences and multiplies the absolute
+product by \((g\prod_{p\mid PQ}|g|_p)^{-s}\le1\).
+The coordinates of \(W\) and their partial sums have size at
+most \(e^{CJ_{\mathrm{sc}}}\) for an effective \(C\) independent of \(R_{\mathrm{sep}}\).
+For the coordinates with \(i\ge1\), use
+\(|W_i|\le 2P^{a_s-b_i}Q^{b_i}\). For the partial sums, use
+\(|P^{a_s-a_i}z_i|\le P^{M_{\mathrm{geo}}J_{\mathrm{sc}}}Q^{M_{\mathrm{geo}}J_{\mathrm{sc}}}\).
+Thus one may take \(C=M_{\mathrm{geo}}\log(PQ)+\log 2\), since \(J_{\mathrm{sc}}\ge1\).
+The exponent \(c\) in the product bound can be chosen as any
+positive rational below the margin
+\((M_{\mathrm{geo}}-\xi)\log(P/Q)-(1+\xi)\log P\).
+In particular \(v_p(W_i)\le CJ_{\mathrm{sc}}/\log p\) because \(W_i\)
+is a nonzero integer of absolute value at most \(e^{CJ_{\mathrm{sc}}}\).
+The lower bound for each adjacent difference is at least
+\(\alpha T d_*/2\). Using these bounds and the invariance
+under division by \(g\), we obtain
+\begin{equation}\label{eq:fixed-valuations}
+  c_1J_{\mathrm{sc}}\le v_p(W'_i)-v_p(W'_j)\le C_1J_{\mathrm{sc}}\qquad (0\le i<j<s),
+\end{equation}
+with \(c_1=\alpha\xi/(2(R_{\mathrm{sep}}+1)T^{R_{\mathrm{sep}}})\) and \(C_1=C/\log p\).
+
+Let \(\mathbf y\) be the vector of partial sums of \(W'\).
+The partial-sum map is integer unimodular, so \(\mathbf y\) is primitive
+and its rational projective height is \(H_{\mathrm{proj}}=\|\mathbf y\|_\infty\).
+Since \(W'_1\) is a nonzero integer, \eqref{eq:fixed-valuations}
+gives \(v_p(W'_0)\ge c_1J_{\mathrm{sc}}\). Consequently
+\(p^{c_1J_{\mathrm{sc}}}\le |W'_0|\le H_{\mathrm{proj}}\), while
+\(H_{\mathrm{proj}}\le e^{CJ_{\mathrm{sc}}}\).
+The archimedean forms are coordinates and the other forms
+are successive differences, including the first coordinate.
+The vector \(\mathbf y\) is rational, so \(\sigma(\mathbf y)=\mathbf y\) for every
+\(\sigma\in\operatorname{Gal}(\overline{\mathbb Q}/\mathbb Q)\).
+Thus the Galois maximum in \cite[Theorem 3.1]{EvertseFerretti}
+equals the value at \(\mathbf y\).
+With \(\mathcal V\) the set of places used, the positive values
+\(u_{iv}\) of the forms divided by the local sup norm are at
+most \(1\), and their product is at most \(H_{\mathrm{proj}}^{-s-\epsilon_{\mathrm{ST}}}\)
+for a rational \(0<\epsilon_{\mathrm{ST}}\le\min(1,c/C)\) independent of \(R_{\mathrm{sep}}\).
+The finite local norms of \(\mathbf y\) are \(1\), so normalization
+divides the absolute product by \(H_{\mathrm{proj}}^s\).
+\smallskip
+\noindent\emph{An effective cover.}
+Take an integer \(N\) divisible by the denominator of \(\epsilon_{\mathrm{ST}}/2\)
+and with \(N\epsilon_{\mathrm{ST}}>4R_{\mathrm{sep}}|\mathcal V|\), taking \(N\ll_{P,Q}R_{\mathrm{sep}}\).
+Round each \(-\log u_{iv}/\log H_{\mathrm{proj}}\) down to a multiple of \(1/N\).
+Before rounding their sum is at least \(s+\epsilon_{\mathrm{ST}}\); rounding
+loses less than \(s|\mathcal V|/N<\epsilon_{\mathrm{ST}}/4\). Reduce the rounded
+numbers by further steps of size \(1/N\), keeping them nonnegative,
+until their sum is \(s+\epsilon_{\mathrm{ST}}/2\). This gives a vector
+\((\gamma_{iv})\) with
+\[
+ 0\le\gamma_{iv}\le -\frac{\log u_{iv}}{\log H_{\mathrm{proj}}},\qquad
+ u_{iv}\le H_{\mathrm{proj}}^{-\gamma_{iv}},\qquad
+ \sum_{i,v}\gamma_{iv}=s+\epsilon_{\mathrm{ST}}/2 .
+\]
+In particular the possible vectors lie in the finite grid
+\((N^{-1}\Z\cap[0,s+1])^{s|\mathcal V|}\). Its cardinality
+bounds the number of exponent choices uniformly in \(h\) and \(u\).
+
+For each grid point of the required sum, the system in
+\cite[Theorem 3.1]{EvertseFerretti} has nonpositive exponents
+\(d_{iv}=-\gamma_{iv}\) of sum \(-s-\epsilon_{\mathrm{ST}}/2\).
+Take \(K=\mathbb Q\) and
+\(\mathcal V=\{\infty\}\cup\{p':p'\mid PQ\}\) as the set of places.
+At each place there are \(s\) forms \(L_i^{(v)}\): the coordinates
+at infinity and the first coordinate followed by successive
+differences at each finite place. The normalized inequalities are
+\[
+ \frac{|L_i^{(v)}(\mathbf y)|_v}{\|\mathbf y\|_v}
+ \le H_{\mathrm{proj}}^{d_{iv}}
+ \qquad (v\in\mathcal V,\ 1\le i\le s).
+\]
+The matrices of the forms are the identity at infinity and
+unit lower triangular at finite places. Thus each system is
+linearly independent and the factor \(A_v\) in (3.6) of
+\cite{EvertseFerretti} is one. The same list is used at every
+finite place, so the union in (3.3) contains at most \(2s\)
+distinct forms. For each form \(L=\sum_i\alpha_i X_i\), the
+vector \((1,\alpha_1,\ldots,\alpha_s)\) has sup norm one at every
+place, giving \(H^*(L)=1\). The coefficients are rational, so
+\([\mathbb Q(L):\mathbb Q]=1\).
+Thus the theorem gives a computable height cutoff
+and a computable upper bound on the number of covering subspaces.
+Take the maximum of the cutoffs and sum the upper bounds over the
+finite grid for each dimension \(2\le s\le R_{\mathrm{sep}}\). Denote the common
+cutoff by \(H_*\) and the resulting number bounds by \(M_s\).
+In a given dimension the forms are the same on every scale,
+and the grid depends only on \(P,Q,R_{\mathrm{sep}}\). The union
+of the covers for its exponent choices therefore works
+simultaneously for all scales and all \(u\) at that choice of
+\(R_{\mathrm{sep}}\).
+Under the invertible change from partial sums to successive
+differences, the covering sets for \(W'\) are proper rational
+subspaces as well. Since \(H_{\mathrm{proj}}\ge p^{c_1J_{\mathrm{sc}}}/2\), all scales
+\(J_{\mathrm{sc}}\ge\sqrt h\) under consideration pass the cutoff once
+\(p^{c_1\sqrt h}/2>H_*\).
+The grid has at most \((N(s+1)+1)^{s|\mathcal V|}\) points.
+For clarity, equations (3.9) and (3.10) of \cite{EvertseFerretti}
+give the following bounds in dimension \(n\):
+\[
+ \begin{aligned}
+ \text{Height threshold}\quad
+ &\max\{(H^*)^{1/(3RD)},n^{n/\varepsilon'}\},\\
+ \text{Subspace count}\quad
+ &10^9\,2^{2n}n^{14}(\varepsilon')^{-3}\\[-2pt]
+ &\quad{}\cdot\log(3RD/\varepsilon')\log\!\bigl(\log(3RD)/\varepsilon'\bigr).
+ \end{aligned}
+\]
+Here \(R\) bounds the number of distinct forms, \(D\) their field
+degrees, \(H^*\) their inhomogeneous heights, and \(\varepsilon'\)
+is the excess in the negative sum of exponents. Take \(n=s\),
+\(R=2s\), \(D=H^*=1\), and \(\varepsilon'=\epsilon_{\mathrm{ST}}/2\).
+The height threshold becomes \(s^{2s/\epsilon_{\mathrm{ST}}}\).
+The subspace bound per grid point is at most a constant depending
+on \(P,Q\) times \(2^{2s}s^{14}(1+\log s)^2\), hence is
+\(\exp(O_{P,Q}(s))\). Including the grid and taking the maximum
+over the dimensions for the height threshold gives
+\[
+ H_*\le\exp(O_{P,Q}(R_{\mathrm{sep}}\log(2R_{\mathrm{sep}}))),\qquad
+ M_s\le\exp(O_{P,Q}(R_{\mathrm{sep}}\log(2R_{\mathrm{sep}}))).
+\]
+
+\smallskip
+Apply the valuation-gap lemma to each covering subspace, using
+\eqref{eq:fixed-valuations} and choosing \(q_*\ge1\) with
+\(M_{\mathrm{geo}}^{q_*}>C_1/c_1\).
+
+\smallskip
+\noindent\emph{Counting the scales in the subspace cover.}
+After imposing the height cutoff, choose one tuple for each scale
+with at most \(R_{\mathrm{sep}}\) pieces. Each tuple lies in a
+covering subspace of the corresponding dimension, so the number
+of scales is at most
+\[
+ U_* = q_*\sum_{s=2}^{R_{\mathrm{sep}}} M_s\binom{s}{2} .
+\]
+This bound uses the \emph{number} of subspaces in the cover.
+It is independent of their equations and of the valuations of
+the coefficients of any relation. In particular, finding the
+subspaces is unnecessary for computing \(U_*\).
+\smallskip
+\noindent\emph{Choosing the piece bound.}
+If \(\nu+I+1+S\le R_{\mathrm{sep}}S/2\), at least \(S/2\) scales
+have at most \(R_{\mathrm{sep}}\) pieces, because there are at most
+\(\nu+I+1+S\) pieces in total. Here
+\(S=\lfloor\log_{M_{\mathrm{geo}}}(h/\lceil\sqrt h\rceil)\rfloor\).
+For instance \(h\ge4M_{\mathrm{geo}}^{4U_*+4}\) ensures \(S/2>U_*\).
+For the deleted-interval conclusion, failure of the energy bound
+gives \(\nu\le2(P+Q)^2B_{\mathrm{sep}}\log h\). Choose a fixed \(R_{\mathrm{sep}}\) large
+enough in terms of \(P,Q,B_{\mathrm{sep}}\) that \(\nu+I+1+S\le R_{\mathrm{sep}}S/2\)
+for large \(h\). The remaining size conditions hold effectively,
+since \(\nu+|\mathcal H|+I\ll_{P,Q,B_{\mathrm{sep}}}h^{1/4}+\log h\).
+This gives the threshold \(h_0(P,Q,B_{\mathrm{sep}})\).
+
+For the conclusion without deletions, choose
+\[
+ R_{\mathrm{sep}}=\left\lfloor a\frac{\log\log h}{\log\log\log h}\right\rfloor
+\]
+with a sufficiently small effective \(a>0\) depending only on \(P,Q\).
+If \(\nu\le R_{\mathrm{sep}}S/4\), then \(\nu+1+S\le R_{\mathrm{sep}}S/2\) for large \(h\).
+The formulas for \(d_*,c_1\) and \(T\) bound \(J_{\mathrm{sc}}/d_*\)
+and \(1/c_1\) by \(\exp(O_{P,Q}(R_{\mathrm{sep}}\log(2R_{\mathrm{sep}})))\).
+Taking the least admissible \(q_*\) therefore gives
+\(q_*=O_{P,Q}(R_{\mathrm{sep}}\log(2R_{\mathrm{sep}}))\).
+Together with the dimension-wise bounds for \(M_s\), this
+gives an effective \(A=A(P,Q)\) such that
+\[
+ \max\{J_{\mathrm{sc}}/d_*,c_1^{-1},H_*,U_*\}
+ \le \exp\bigl(A R_{\mathrm{sep}}\log(2R_{\mathrm{sep}})\bigr).
+\]
+For large \(h\) we have \(R_{\mathrm{sep}}\log(2R_{\mathrm{sep}})
+\le 2a\log\log h\). Choose \(a\le1/(4A)\) so all four bounds are
+at most \((\log h)^{1/2}\). In particular, both \(d_*\) and
+\(c_1J_{\mathrm{sc}}\) are at least \(\sqrt{h/\log h}\). This exceeds the
+initial uncovered length \(O(R_{\mathrm{sep}}\log h)\) and
+ensures \(\log_p2\le \alpha T d_*/4\) and \(p^{c_1J_{\mathrm{sc}}}/2>H_*\)
+for effectively large \(h\). Thus every size requirement
+used above holds simultaneously.
+But \(U_*\le(\log h)^{1/2}<S/2\) for large \(h\), contradicting
+the count of at least \(S/2\) scales. Hence \(\nu>R_{\mathrm{sep}}S/4\),
+which gives \(\mathcal E_h(u)\ge bG(h)\) by the bound on the
+number of nonzero edges in terms of energy.
+\end{proof}
+
+For a nonzero integer \(b\), write \(s_Q(b)=\max\{s\ge0: Q^s\mid b\}\),
+also when \(Q\) is composite. For \(s=s_Q(f-g)\) and \(s+h\le k\),
+the phases \(x_{s+i}^{(k)}(f-g)\), \(1\le i\le h\), are
+\(x_i^{(h)}(u)\) with
+\(u\equiv P^{-(k-s-h)}(f-g)/Q^s\pmod{Q^h}\).
+This follows by dividing the numerator and modulus by \(Q^s\);
+\(Q\nmid u\) since \(P\) is invertible modulo \(Q\).
+Thus Lemma~\ref{lem:deleted-separation} applies immediately
+after the first differing base-\(Q\) digit.
+
+\subsection{An entropy estimate for the predictions of digits}
+
+\begin{lemma}\label{lem:fixed-pressure}
+For each fixed \(\beta_{\mathrm G}>0\) and sufficiently small fixed
+\(\Delta>0\), there is an effective \(\varepsilon_{\mathrm G}=\varepsilon_{\mathrm G}(\beta_{\mathrm G},\Delta)>0\)
+such that
+\begin{align*}
+ \log\sum_{|f|\le Q^{\Delta k}}\exp(-\beta_{\mathrm G} \mathcal E_k(f))
+ &\le \varepsilon_{\mathrm G} k+O_{\beta_{\mathrm G},\Delta}(1),\\
+ \frac{\varepsilon_{\mathrm G}(\beta_{\mathrm G},\Delta)}{\Delta} &\longrightarrow0
+ \qquad(\Delta\downarrow0)
+\end{align*}
+effectively.
+The additive constant and the depth threshold are effective.
+\end{lemma}
+
+\begin{proof}
+Set \(d_{\mathrm{band}}=\lceil\Delta k\rceil\), \(E=Q^{d_{\mathrm{band}}}\), and
+choose a fixed integer \(C_{\mathrm{cl}}> (1-\log_P Q)^{-1}+3\).
+Use \(R_{\mathrm{cl}}=\lfloor\log(1/\Delta)/(3\log C_{\mathrm{cl}})\rfloor\),
+\(a=\lfloor \beta_{\mathrm G}R_{\mathrm{cl}}/\pi^2\rfloor\), and
+\[
+ h=\left\lfloor\log_P\frac{E}{2(P+Q)(a+1)}\right\rfloor .
+\]
+Take \(\Delta\) small enough that \(a\ge1\), then \(k\) large
+enough that \(h\ge1\). Call a block \([u,u+h)\), with
+\(w=u+h-1\), clean if there are no witnesses
+\[
+ 0<|e|\le aP^h,\qquad |t|<Q^w/E,\qquad
+ P^{k+1-u}t\equiv e\pmod{Q^w}.
+\]
+At starts \(u\ge d_{\mathrm{band}}+1\) we have \(aP^h<E<Q^w\), so
+the congruence with \(t=0\) would force \(e=0\).
+For consecutive starts, reduce the second witness
+\(P^{k-u}t'\equiv e'\pmod{Q^{w+1}}\) modulo \(Q^w\).
+The first congruence and this reduction give
+\(et'\equiv Pe't\pmod{Q^w}\). Using \(|t'|<Q^{w+1}/E\)
+and \(|t|<Q^w/E\), the difference satisfies
+\[
+ |et'-Pe't|<(Q+P)aP^h Q^w/E<Q^w .
+\]
+It must vanish.
+In a consecutive run of bad starts the slope
+\(P^{k+1-u}t/e\) is therefore constant.
+Comparing its lower bound at the first start \(u_0\)
+with its upper bound at the last start \(b\) gives
+\[
+ \frac{P^{k+1-u_0}}{aP^h}
+ <\frac{P^{k+1-b}Q^{b+h-1}}{E},
+ \qquad P^{b-u_0}<Q^{b+h-1}.
+\]
+Hence \(b<(u_0+h)/(1-\log_P Q)\). The clean block at the
+next start \(b+1\) ends at \(b+1+h\), where the next search
+begins. If \(u_0\) was already clean, restart at \(u_0+h\).
+In either case, writing \(\chi=(1-\log_P Q)^{-1}\), the
+next search start plus \(d_{\mathrm{band}}+1\) is at most
+\(\chi u_0+(\chi+2)d_{\mathrm{band}}+2\), since \(h\le d_{\mathrm{band}}\). This is at
+most \(C_{\mathrm{cl}}(u_0+d_{\mathrm{band}}+1)\). Starting at \(d_{\mathrm{band}}+1\), the \(R_{\mathrm{cl}}\)-th
+endpoint is at most \(2C_{\mathrm{cl}}^{R_{\mathrm{cl}}}(d_{\mathrm{band}}+1)\). For small fixed \(\Delta\)
+this lies below \(k\) for large \(k\), since
+\(C_{\mathrm{cl}}^{R_{\mathrm{cl}}}\le\Delta^{-1/3}\).
+
+Let \(w_0(x)=1-\frac12\sin^2(\pi x)\).
+The Fourier coefficients of \(w_0^a\) are nonnegative and
+supported in \([-a,a]\). Their sum in each residue class modulo
+\(P\) is at most \(\tau=\frac{1+(P-1)\theta^a}{P}\), where
+\(\theta=1-\tfrac12\sin^2(\pi/P)<1\). This follows by averaging
+\(w_0^a\) at the \(P\) equally spaced points on the circle.
+In the expansion of its
+product on a clean block, the frequency attached to a coefficient
+word \((r_i)\) is
+\[
+ Q^{-w}P^{-(k+1-u)}\sum_{i=0}^{h-1}r_iP^iQ^{h-1-i}\pmod1.
+\]
+The inverse power of \(P\) in this formula is taken modulo \(Q^w\).
+For an interval of \(E\) consecutive integers with midpoint
+\(f_0\), use the nonnegative weight
+\[
+ \Psi(f)=\left(\frac{\sin(\pi(f-f_0)/E)}{\pi(f-f_0)/E}\right)^2 .
+\]
+It is at least \(4/\pi^2\) on that interval. With transform
+convention \(\widehat \Psi(\xi)=\int_{\mathbb R} \Psi(x)e^{-2\pi ix\xi}\,dx\),
+its transform on \(\mathbb R\) is
+\[
+ \widehat\Psi(\xi)=E e^{-2\pi i f_0\xi}(1-E|\xi|)_+ .
+\]
+Poisson summation gives
+\(\sum_{f\in\Z}\Psi(f)\e{f\vartheta}
+=\sum_{m\in\Z}\widehat \Psi(m-\vartheta)\).
+This vanishes unless \(\norm{\vartheta}<1/E\), and is \(E\)
+at \(\vartheta=0\).
+
+The integer sum \(e=\sum_i r_i P^iQ^{h-1-i}\) has
+\(|e|\le a(P^h-Q^h)/(P-Q)\le aP^h\).
+If its associated phase lies in the support, take \(t\) to be
+the centered residue of \(P^{-(k+1-u)}e\bmod Q^w\).
+Then \(t\) satisfies both the size and congruence conditions
+for a witness. Hence on a clean block only \(e=0\) contributes.
+In the equation \(e=0\), reduction modulo \(P\) fixes one
+residue class for \(r_0\). After choosing it, subtract its
+term and divide the remaining equation by \(P\). The next
+reduction fixes one class for \(r_1\), and so on, since \(Q\)
+is a unit modulo \(P\). At each step the sum of coefficient
+weights for the allowed class is at most \(\tau\), giving
+total weight at most \(\tau^h\). The majorant thus gives
+the bound \(O(E\tau^h)\).
+
+For each selected block \(B\), put
+\[
+ F_B(f)=\prod_{j\in B}w_0(x_j^{(k)}(f))^a .
+\]
+Since \(-\log w_0(x)\le\pi^2\norm{x}^2\) and
+\(a\pi^2/R_{\mathrm{cl}}\le\beta_{\mathrm G}\), disjointness gives
+\[
+ e^{-\beta_{\mathrm G}\mathcal E_k(f)}
+ \le\prod_B F_B(f)^{1/R_{\mathrm{cl}}}.
+\]
+Hölder's inequality and the bound for each block give
+\((\pi^2/4)E\tau^h\) for the sum over any interval of \(E\)
+integers, using the lower bound on \(\Psi\). At most three such
+intervals cover the frequency band. Finally,
+\(EP^{-h}<2P(P+Q)(a+1)\) and \(h\le d_{\mathrm{band}}\le\Delta k+1\), so
+\(\log(E\tau^h)\le\log(EP^{-h})+h(P-1)\theta^a\).
+We may take \(\varepsilon_{\mathrm G}=(P-1)\Delta\theta^a\), with an effective
+additive constant by the displayed bounds.
+\end{proof}
+
+\begin{lemma}\label{lem:fixed-prediction}
+For every \(\zeta>0\) there is an effective \(\delta>0\) with
+the following property. Let \(Z\) have any distribution on the
+integers in \([-Q^{\delta k},Q^{\delta k}]\), with
+\(\mathbb E \mathcal E_k(Z)\le v\) and \(v\ge1\). Read its base-\(Q\) digits
+from the low end, using a fixed \(d\) with \(Q^d>2\cdot Q^{\delta k}\)
+and \(d=\delta k+O(1)\). The digits are those of \(Z\bmod Q^d\),
+which determines \(Z\) on the specified band. We may take \(d\)
+to be the least integer with the stated inequality: any further
+digits are determined by these first \(d\) digits.
+Let \(\mathcal F_j\) be the first \(j\) digits and \(p_j\) the
+conditional probability of deviating from the most likely next
+digit. There is an effective depth threshold depending only on
+\(P,Q,\zeta\) such that
+\[
+ \sum_j\mathbb E p_j\le\zeta v .
+\]
+\end{lemma}
+
+\begin{proof}
+\noindent\emph{A preliminary estimate.}
+The centered digits are \(c_0=A_1\) and
+\(c_j=(A_{j+1}-PA_j)/Q^j\) for \(j\ge1\).
+Given the first \(j\) ordinary digits, \(A_j\) is fixed
+and varying the next digit varies \(A_{j+1}\) by distinct
+multiples of \(Q^j\) modulo \(Q^{j+1}\), because its multiplier
+is a unit. Thus the residues \(c_j\bmod Q\) distinguish the possible
+next digits. Predict the digit corresponding to \(c_j=0\bmod Q\).
+The modal prediction is at least as accurate, so
+\(\mathbb E p_j\le\mathbb P(c_j\ne0)\).
+For \(j\ge1\), the latter event implies
+\(|x_j|^2+|x_{j+1}|^2\ge1/(P+Q)^2\).
+The first digit contributes at most one. Therefore
+\begin{equation}\label{eq:prediction-initial}
+ \sum_j\mathbb E p_j
+ \le 1+2(P+Q)^2\mathbb E\mathcal E_k(Z)
+ \le C_{P,Q}v.
+\end{equation}
+Here we may take \(C_{P,Q}=1+2(P+Q)^2\).
+
+For independent random variables \(T_i\) in \(\mathbb Z/Q\mathbb Z\)
+whose probabilities of deviating from their modes are \(p_i\),
+we have, for some \(c_Q>0\),
+\begin{equation}\label{eq:fixed-rare-entropy}
+ H\!\left(\sum_i T_i\right)
+ \ge c_Q\sum_i p_i\,\mathbf1_{\sum_{\ell\ne i}p_\ell\le1/(2Q)} .
+\end{equation}
+Call \(i\) eligible if \(\sum_{\ell\ne i}p_\ell\le1/(2Q)\).
+If there is no eligible index with \(p_i>0\), the right
+side is zero. Otherwise an eligible index gives
+\(U=\sum_i p_i\le(1-1/Q)+1/(2Q)=1-1/(2Q)\), since the
+probability of the mode is at least \(1/Q\).
+
+By independence and the union bound, the probability of exactly
+one deviation satisfies
+\[
+ \sum_i p_i\prod_{\ell\ne i}(1-p_\ell)\ge U(1-U).
+\]
+A single deviation changes
+the sum of the modes, and the probability of any deviation is
+at most \(U\). Thus the probability \(r\) that the sum differs
+from the sum of the modes lies in \([U/(2Q),U]\).
+The entropy of the sum is at least that of this binary event,
+which is at least \(r\log(1/r)\). Since \(r\ge U/(2Q)\)
+and \(\log(1/r)\ge-\log(1-1/(2Q))\ge1/(2Q)\), this is
+at least \(U/(4Q^2)\). As \(U\) bounds the sum over eligible
+indices, we can take \(c_Q=1/(4Q^2)\) in
+\eqref{eq:fixed-rare-entropy}.
+
+\smallskip
+\noindent\emph{Superposition with random shifts.}
+Choose \(\beta_{\mathrm G}>0\) so that \(8\beta_{\mathrm G}/c_Q\le\zeta\).
+Take \(0<\Delta<1\) small enough for Lemma~\ref{lem:fixed-pressure}
+and for the overlap bound below. Fix \(0<\delta\le\Delta/4\).
+These choices are independent of \(k,v\) and the input law.
+Let \(\varepsilon_{\mathrm G}=\varepsilon_{\mathrm G}(\beta_{\mathrm G},\Delta)\) be the given
+partition-sum coefficient, and put
+\[
+ w_*=\left\lfloor\frac{\Delta k}{8\log_Q P}\right\rfloor,
+ \qquad K=k+w_*,\qquad
+ t=\left\lceil\frac{\varepsilon_{\mathrm G} k}{\beta_{\mathrm G}v}\right\rceil.
+\]
+Form
+\[
+ Z_{\mathrm{sum}}=\sum_{i=1}^t\sigma_iP^{w_*-u_i}Q^{u_i}Z_i
+\]
+where the inputs \(Z_i\) are copies of \(Z\), the shifts \(u_i\)
+are uniform on the integers from \(0\) to \(w_*\), and the signs
+\(\sigma_i\) are uniform. All are mutually independent.
+Since \(v\ge1\), \(t\le 1+\varepsilon_{\mathrm G} k/\beta_{\mathrm G}\). Consequently
+\[
+ |Z_{\mathrm{sum}}|
+ \le tP^{w_*}Q^{\delta k}
+ \le (1+\varepsilon_{\mathrm G} k/\beta_{\mathrm G}) Q^{3\Delta k/8}
+ \le Q^{\Delta K}
+\]
+for effectively large \(k\), uniformly in \(v\).
+
+For a summand without its sign, the first \(u_i\) phases at
+depth \(K\) vanish. At position \(u_i+q\) for
+\(1\le q\le k\), cancel \(Q^{u_i}\) in the modulus and
+\(P^{w_*-u_i}\) in the numerator. The remaining numerator is
+\(P^{-(k+1-q)}Z_i\bmod Q^q\), so the phase is
+\(x_q^{(k)}(Z_i)\).
+At later positions \(u_i+k+j\), \(1\le j\le w_*-u_i\), the
+phase is \(P^{j-1}Z_i/Q^{k+j}\) modulo one. The sum of its
+squared centered values over these positions is at most
+\(a_k:=w_*Q^{-2(1-3\Delta/8)k}\), uniformly in \(Z_i\) and \(u_i\).
+At each position take the centered representatives of the
+unsigned phases of the individual summands. The circular
+distance of their signed sum from zero is at most the
+absolute value of that sum before centering. On averaging
+its square over the independent signs, the cross terms
+vanish. Summing over the positions and then averaging over
+the inputs and shifts gives
+\[
+ \mathbb E\mathcal E_K(Z_{\mathrm{sum}})\le t(v+a_k).
+\]
+For each fixed choice of signs and shifts, Gibbs's inequality
+bounds the conditional entropy by \(\beta_{\mathrm G}\) times the conditional
+expected energy plus the log partition sum. Averaging and
+using Lemma~\ref{lem:fixed-pressure} gives
+\begin{equation}\label{eq:prediction-gibbs}
+ H(Z_{\mathrm{sum}}\mid(u_i),(\sigma_i))
+ \le \beta_{\mathrm G}t(v+a_k)+\varepsilon_{\mathrm G} K+O_{P,Q,\beta_{\mathrm G},\Delta}(1)
+ \le 4\beta_{\mathrm G}tv .
+\end{equation}
+For the last inequality, use \(a_k\le1/2\), \(K\le2k\), and take
+\(k\) large enough that the partition-sum constant is at most
+\(\varepsilon_{\mathrm G} k/2\). Both requirements are effective and independent
+of \(v\). Now \(\beta_{\mathrm G}tv\ge\varepsilon_{\mathrm G} k\) and \(v\ge1\)
+give the stated bound.
+
+\smallskip
+\noindent\emph{Recovering the prediction costs in the sum.}
+Condition on the shifts and signs and read
+\(Z_{\mathrm{sum}}\bmod Q^{w_*+d}\) from the low end. For its digit at position
+\(q\), starting at zero, further condition on the prefix of
+each input up to but excluding the digit with index \(q-u_i\).
+Use an empty prefix when \(q<u_i\), and the whole input when
+\(q-u_i\ge d\). These prefixes determine the previous
+digits of the output and the carry into position \(q\).
+Indeed for an input with \(j=q-u_i\in[0,d)\), its contribution
+modulo \(Q^{q+1}\) is its known prefix contribution plus
+\(Q^q\sigma_iP^{w_*-u_i}\) times its digit at \(j\). For an input
+with \(q<u_i\) its contribution is zero at this precision;
+for a fully read input the represented integer is known.
+Write \(B_q\) for output digit \(q\). Let \(A_q\) sum the
+known signed contributions,
+using each active input's prefix value and the entire integer
+for a fully read input. If \(D_{i,q}\) is the contributing digit,
+then
+\[
+ B_q\equiv \left\lfloor A_q/Q^q\right\rfloor
+       +\sum_{i:\,0\le q-u_i<d}\sigma_iP^{w_*-u_i}D_{i,q}\pmod Q.
+\]
+This formula uses the floor also when \(A_q\) is negative.
+For fixed shifts and signs, the prefix restrictions are separate
+events on the independent inputs \(Z_i\). Given these restrictions,
+the digits \(D_{i,q}\) are therefore independent, with their
+original conditional laws given their respective prefixes.
+Multiplication by a unit and translation preserve the modal
+deviation probabilities. In particular, one input deviation
+from the modes changes \(B_q\) modulo \(Q\), even for composite \(Q\).
+Let \(\mathcal P_q\) be the tuple of input prefixes and
+\(\mathcal S\) the shifts and signs. Passing from
+\(Z_{\mathrm{sum}}\) to \(Z_{\mathrm{sum}}\bmod Q^{w_*+d}\)
+applies a deterministic function, so it cannot increase entropy
+conditional on \(\mathcal S\). Since \(B_0,\ldots,B_{q-1}\) are
+determined by \((\mathcal P_q,\mathcal S)\), the chain rule gives
+\[
+ H(Z_{\mathrm{sum}}\mid\mathcal S)
+ \ge\sum_{q=0}^{w_*+d-1} H(B_q\mid B_0,\ldots,B_{q-1},\mathcal S)
+ \ge\sum_{q=0}^{w_*+d-1} H(B_q\mid\mathcal P_q,\mathcal S).
+\]
+
+For a fixed position \(q\) and input \(i\), write \(p_{i,q}\)
+for the modal deviation probability of its contributing digit,
+and set it to zero if the input contributes no unknown digit.
+For each other input \(l\), averaging over its uniform shift
+and its prefixes gives
+\[
+ \mathbb E p_{l,q}
+ \le \frac{1}{w_*+1}\sum_j\mathbb E p_j
+ \le \frac{C_{P,Q}v}{w_*+1}.
+\]
+The first inequality holds since each eligible index \(j=q-u_l\)
+occurs for at most one shift. As \(w_*+1>\Delta k/(8\log_Q P)\)
+and \(t-1\le\varepsilon_{\mathrm G} k/(\beta_{\mathrm G}v)\), the sum of these
+expectations over \(l\ne i\) is at most
+\(C'_{P,Q}\varepsilon_{\mathrm G}/(\beta_{\mathrm G}\Delta)\), where
+\(C'_{P,Q}=8(\log_Q P)C_{P,Q}\). Choose \(\Delta\) so small that
+this is at most \(1/(4Q)\). This choice is effective by the
+partition sum lemma. Markov's inequality gives
+\(\mathbb P(\sum_{l\ne i}p_{l,q}\le1/(2Q))\ge1/2\).
+This event is independent of \(p_{i,q}\), since the shift and
+prefix of input \(i\) are independent of the others.
+Apply \eqref{eq:fixed-rare-entropy} to the conditional digit laws
+and then average over the conditioning. By the independence just
+noted, each term on the right contributes at least
+\((c_Q/2)\mathbb E p_{i,q}\). For each input and each shift
+its \(d\) digits are counted once in the sum over \(q\).
+It follows that
+\[
+ H(Z_{\mathrm{sum}}\mid(u_i),(\sigma_i))\ge
+ \frac{c_Q}{2}\,t\sum_j\mathbb E p_j .
+\]
+Combining this with \eqref{eq:prediction-gibbs} gives the
+claimed estimate, since \(8\beta_{\mathrm G}/c_Q\le\zeta\).
+\end{proof}
+
+\subsection{Recording deviations in nested intervals}
+
+\begin{lemma}\label{lem:fixed-entropy}
+For every \(\varepsilon>0\) there are effective \(\delta>0\)
+and a depth threshold, depending only on \(P,Q,\varepsilon\),
+such that \(H(Z)\le\varepsilon v\) under the hypotheses of
+Lemma~\ref{lem:fixed-prediction} at every depth above that
+threshold.
+\end{lemma}
+
+\begin{proof}
+Let \(p_{j,a}\) be the conditional probability of digit \(a\)
+given \(\mathcal F_j\), with ties among modes broken by a fixed
+rule. The cost of drawing that digit is \(\log(1/p_{j,a})\).
+The expected sum of these costs is \(H(Z)\).
+Fix a large power of four \(R_0\), put \(p_0=R_0^{-4}\),
+and call a candidate rare if it is not the mode and
+\(1/k^2\le p_{j,a}\le p_0\).
+The lengths of the recording intervals are \(R_i=R_0^{8^i}\).
+Assign a rare candidate with probability \(p\) to the largest
+such length \(R\le p^{-1/4}\), so
+\begin{equation}\label{eq:fixed-rare-size}
+ R\le\sqrt k,\qquad 4\log R\le\log(1/p)<32\log R .
+\end{equation}
+At each length \(R\), use three grids with interval starts
+\(g(R-1)/3+R\mathbb Z\), \(g=0,1,2\).
+For two lengths \(R<S\), the corresponding offsets at fixed \(g\)
+differ by \(g(S-R)/3\), a multiple of \(R\) since \(S/R\)
+is a power of four. This makes each grid nested.
+Modulo \(R\), the largest gap between the three starts is
+\((R+2)/3\le R/2\). Thus at least one of their half-open
+first halves contains each integer position.
+Choose the first such grid. The position and its candidate
+probability thus determine an interval from the known prefix.
+Keep the full grid intervals at the ends of the digit word.
+Only positions of the word can be recorded in a list, whereas
+an energy window can extend beyond the last recorded digit.
+
+\smallskip
+\noindent\emph{Lists for the realized deviations.}
+For a realized word, activate exactly those intervals to which
+at least one of its rare digits was assigned. In each active
+interval call the first digit assigned to it its representative.
+A digit is assigned to a single interval, even if it lies in
+many intervals of the grids. Immediately after the representative
+we will record a list of the positions and values of the other
+rare digits assigned to the same interval, in increasing order,
+followed by a stop symbol.
+
+An interval of length \(R\) has \(QR\) possible position--value
+pairs. Let \(m_I\) be the number of realized rare digits assigned to
+one active interval \(I\). Its list uses \(m_I-1\) pairs and one
+stop, so the cost at uniform symbol probabilities is
+\[
+ m_I\log(QR+1)
+ \le 2m_I\log R
+ \le \frac12\sum_{j\,\mathrm{assigned\ to}\, I}
+                       \log(1/p_{j,a_j}) .
+\]
+Here \(a_j\) is the realized digit, the first inequality holds
+once \(R_0\) is large enough, and the second uses the lower
+bound in \eqref{eq:fixed-rare-size} for every digit in the list
+and its representative. Thus the total list cost for a word
+is at most half of its original rare-digit cost.
+
+\smallskip
+\noindent\emph{A prefix code with probability weights.}
+The decoder knows the law of \(Z\). Its state consists of the
+decoded prefix, the set of opened intervals (each identified by
+its grid, length and start), and a table of pending prescriptions.
+The table is keyed by position, with each entry storing the digit
+and the interval that prescribed it. Initially all three are
+empty. For \(j=0,\ldots,d-1\), the decoder proceeds as follows.
+\begin{enumerate}
+\item If there is a pending pair at \(j\), check that its digit
+is a positive-probability rare candidate at the decoded prefix
+and that its assignment matches the stored interval. Append
+that digit with weight one, remove the pair, and advance to
+\(j+1\).
+\item Otherwise let \(A_j\) consist of the positive-probability
+candidates, excluding rare candidates assigned to open intervals.
+Read a digit \(a\in A_j\) with branch weight
+\(p_{j,a}/\sum_{b\in A_j}p_{j,b}\). The mode belongs to \(A_j\),
+so the denominator is positive. Use the current prefix to
+determine the assignment of \(a\), then append it. If it is rare,
+open its interval and read a list before advancing.
+\item For an interval of length \(R\), each list symbol has weight
+\(1/(QR+1)\). A stop ends the list. A pair gives a digit and
+an unoccupied position in the interval and in the word. The
+position must exceed \(j\) and all earlier positions in the
+list. Store each pair with its interval. Reject a list of more
+than \(R-1\) pairs.
+\end{enumerate}
+Discard the branch mass at an invalid transition. Accept after
+the final digit and any list it opens, provided the table is empty.
+
+For any genuine word of positive probability, prescribe its digits
+at all sampling steps and its actual lists at the list steps.
+Before position \(j\), the decoded prefix agrees with the word,
+the opened intervals are precisely those whose representatives
+occur before \(j\), and the table contains precisely their assigned
+rare digits at positions at least \(j\). This holds initially
+and is preserved at an already prescribed digit by step 1.
+At an unprescribed digit, its assignment is determined by the
+prefix and its value. If the digit is rare, its interval is new
+by the table invariant, and its list contains exactly its later
+assigned digits. Those positions are unoccupied because each
+realized digit is assigned to a single interval. Steps 2 and 3
+therefore preserve the invariant. After \(d\) digits the table
+is empty, and the prefix recovers \(Z\) uniquely. Thus genuine
+words end at distinct terminal paths. No terminal path is a
+prefix of another. At each node
+of the decoder's tree, the outgoing branch weights sum to at
+most one, including deterministic steps of weight one.
+For each \(z\), let \(q(z)>0\) be the product of the branch
+weights on its path. Since the genuine paths end at distinct
+leaves, their total weight is at most one.
+Thus the ideal code lengths
+\(\ell(z)=-\log q(z)\), in nats, satisfy the Kraft inequality
+\(\sum_z e^{-\ell(z)}\le1\). Write \(\pi(z)\) for the original
+probability of \(z\).
+Jensen's inequality gives
+\[
+ \sum_z \pi(z)\log\frac{q(z)}{\pi(z)}
+ \le \log\!\left(\sum_z q(z)\right)\le0,
+ \qquad
+ H(Z)\le\sum_z \pi(z)(-\log q(z)).
+\]
+Every sampled digit along a genuine path has probability at
+least its original conditional probability, since the
+renormalizing denominator is at most one. Prescribed digits
+cost zero. Thus if \(H_{\rm nr}\), \(H_{\rm rare}\) and
+\(H_{\rm rep}\) are the expected original costs of non-rare
+digits, rare digits and representatives, respectively, the
+last entropy bound and the list estimate give
+\[
+ H_{\rm nr}+H_{\rm rare}
+ \le H_{\rm nr}+H_{\rm rep}+\tfrac12 H_{\rm rare}.
+\]
+In particular,
+\begin{equation}\label{eq:fixed-representative-cost}
+ H_{\rm rare}\le 2H_{\rm rep}.
+\end{equation}
+
+\smallskip
+\noindent\emph{Paying for representatives with energy.}
+Now specify a small \(\lambda>0\) and take \(B_{\mathrm{sep}}\) in
+Lemma~\ref{lem:deleted-separation} large in terms of \(\lambda\).
+The active intervals in one grid form a forest under inclusion.
+Figure~\ref{fig:recording-intervals} in Section~\ref{sec:energy-sketch}
+shows how removing the child
+intervals leaves disjoint sets of positions available for the
+energy charges.
+For an interval of length \(R\), with representative at \(j\),
+put \(h=R/2\). The positions \(j+1,\ldots,j+h\) belong to
+the interval because \(j\) is in its first half. They are
+at most \(d-1+\sqrt k/2\le k\) for large \(k\).
+\emph{Case 1.} If an interval has more than \(B_{\mathrm{sep}}\log h\) children, charge
+its representative cost to the children. The parent costs
+at most \(32\log R\) and each child costs at least \(4\log R_0\).
+Choose \(B_{\mathrm{sep}}\) with \(4\lambda B_{\mathrm{sep}}\log R_0\ge64\), which can be
+imposed using \(R_0\ge4\). Then
+\(\lambda(4\log R_0)B_{\mathrm{sep}}\log h\ge32\log R\).
+Each active child pays at most once under its unique parent.
+Thus for each word this charge is at most \(\lambda\) times
+its total representative cost, giving at most
+\(\lambda H_{\rm rep}\) in expectation.
+
+\smallskip
+\noindent\emph{Case 2.}
+For at most \(B_{\mathrm{sep}}\log h\) children, remove the
+immediate active child intervals from the phase positions
+\(j+1,\ldots,j+h\). There are at most \(B_{\mathrm{sep}}\log h\) holes of total
+size at most \(B_{\mathrm{sep}}\log h\,R^{1/8}\le h^{1/4}\) for sufficiently
+large \(R_0\). Suppose that, among positive-probability continuations
+of the given prefix through the mode at \(j\), one has squared phase loss
+less than \((B_{\mathrm{sep}}/4)\log h\) on the full \(h\) positions.
+Write \(z\) for the actual rare continuation and \(z'\) for this
+modal continuation, both in the support of \(Z\). The \(d\)-digit
+residues identify those integers uniquely since \(Q^d>2Q^{\delta k}\).
+Agreement through digit \(j-1\) gives \(z\equiv z'\pmod{Q^j}\),
+and the difference at digit \(j\) gives \(z\not\equiv z'\pmod{Q^{j+1}}\).
+Thus \(s_Q(z-z')=j\). The shift identity
+after Lemma~\ref{lem:deleted-separation} identifies their
+difference phases on the \(h\) positions with depth-\(h\)
+phases of a frequency not divisible by \(Q\).
+Use that lemma with the holes given by the intersections of
+the child intervals with \([j+1,j+h]\). It gives loss at least
+\(B_{\mathrm{sep}}\log h\) for the difference. By the triangle
+inequality on the circle, the actual continuation has loss
+at least \((B_{\mathrm{sep}}/4)\log h\) outside the holes.
+In detail, the square root of the squared loss on the retained
+positions is an \(\ell^2\) norm of the circular distances.
+By the triangle inequality it is at least the square root of
+the loss of the difference minus the square root of the modal
+loss there, hence at least \(\tfrac12\sqrt{B_{\mathrm{sep}}\log h}\).
+Choose \(B_{\mathrm{sep}}\) so \(32\log R\le\lambda(B_{\mathrm{sep}}/4)\log h\) for
+\(R\ge4\), which is possible since \(h=R/2\).
+The representative cost is then at most \(\lambda\) times
+the energy on the retained positions.
+For a fixed realized word and grid, let \(A_I\) be the set of
+positions charged to an interval \(I\) in this case. If \(I\)
+and \(I'\) are incomparable, then \(A_I\subset I\) and
+\(A_{I'}\subset I'\) are disjoint. If \(I'\subsetneq I\),
+it lies inside one of the immediate active children removed
+from \(A_I\), even if that child is handled by a different
+case of the argument. Thus all sets \(A_I\) in this grid
+are disjoint. Summing their energy first for each grid and
+then over the three grids gives at most \(3\lambda\mathcal E_k(Z)\).
+
+\smallskip
+\noindent\emph{Case 3.}
+There are at most \(B_{\mathrm{sep}}\log h\) children and all modal
+continuations cost at least \((B_{\mathrm{sep}}/4)\log h\)
+on the full \(h\) positions. For a given prefix and rare candidate:
+\begin{itemize}
+\item Whether the modal continuations all meet this loss threshold
+is determined by the prefix and the candidate's \(h\).
+\item Whether the actual continuation makes the candidate a
+representative with few children can depend on later digits.
+This event implies that the candidate is drawn, which has
+conditional probability \(p\).
+\end{itemize}
+Thus the conditional expected cost of the candidate in this case
+is at most \(p\log(1/p)\). On prefixes passing the modal-loss test,
+\[
+ p\log(1/p)
+ \le
+ \lambda\,\frac{p}{p_{\rm mode}}\,
+ \mathbb E\!\left[
+ \mathbf1_{\rm mode}\sum_{i=j+1}^{j+h}|x_i^{(k)}(Z)|^2
+ \,\middle|\,\mathcal F_j\right].
+\]
+For each candidate \((j,a)\), the modal-loss test, its probability
+\(p=p_{j,a}\), the modal probability \(p_{\rm mode}\), and the
+window length \(h=h(j,a)\) are \(\mathcal F_j\)-measurable.
+We can therefore take the full expectation of the right-hand
+side with the weight and the window restriction inside the
+expectation. On each realized word, for a fixed phase position
+\(i\), sum over the rare candidates \((j,a)\) passing the test
+with \(j<i\le j+h(j,a)\). Each such weight satisfies
+\[
+ \frac{p}{p_{\rm mode}}\le Qp\le Q(i-j)^{-4},
+ \qquad 1\le i-j\le h\le p^{-1/4}.
+\]
+There are at most \(Q-1\) rare candidates per \(j\), so the
+sum of all such weights on position \(i\) is at most
+\(C_Q'=Q(Q-1)\sum_{m\ge1}m^{-4}\).
+The indicator of the modal event can only reduce the charge.
+Summing over \(i\) and taking expectation gives a total at most
+\(\lambda C_Q'\mathbb E\mathcal E_k(Z)\le\lambda C_Q'v\).
+
+Combining the charges to children, the charges outside
+the children and these expected modal charges gives
+\[
+ H_{\rm rep}\le\lambda H_{\rm rep}+\lambda(3+C_Q')v.
+\]
+Choose \(0<\lambda<1/2\) so that
+\(2\lambda(3+C_Q')/(1-\lambda)\le\varepsilon/2\).
+Then choose \(B_{\mathrm{sep}}\) and \(R_0\) as above, with \(R_0/2\)
+at least the effective threshold of
+Lemma~\ref{lem:deleted-separation}. By
+\eqref{eq:fixed-representative-cost},
+\(H_{\rm rare}\le\varepsilon v/2\).
+
+For \(k\ge2\), each candidate with probability below \(k^{-2}\)
+contributes at most \(2k^{-2}\log k\) to the expected cost
+conditional on its prefix. There are at most \(Q\) such candidates
+per position and \(d=O(k)\) positions, giving \(O(k^{-1}\log k)\).
+At a prefix, the expected cost of the mode
+is at most \(p_j\), and that of nonmodal digits with probability
+above \(p_0\) is at most \(p_j\log(1/p_0)\).
+Apply Lemma~\ref{lem:fixed-prediction} after \(p_0\) has been
+fixed, with \(\zeta\le\varepsilon/[4(1+\log(1/p_0))]\).
+The probabilities below \(k^{-2}\) contribute at most
+\(\varepsilon v/4\) for large \(k\), since \(v\ge1\).
+Adding the rare, ordinary and below-threshold bounds gives
+\(H(Z)\le\varepsilon v\).
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.23\linewidth}p{0.7\linewidth}@{}}
+\hline
+\textbf{Parameter} & \textbf{Selection and dependence} \tabularnewline
+\hline
+\raggedright \(\varepsilon\)
+ & \raggedright Use the target counting exponent. For the Fourier sum
+   set \(\varepsilon=c/2\). \tabularnewline
+\raggedright \(\lambda,B_{\mathrm{sep}},R_0\)
+ & \raggedright Choose the charging factor \(\lambda\) from
+   \(\varepsilon,Q\), then \(B_{\mathrm{sep}}\) from \(\lambda\). Take a power of
+   four \(R_0\) large enough for the list and hole estimates and
+   with \(R_0/2\ge h_0(P,Q,B_{\mathrm{sep}})\). \tabularnewline
+\raggedright \(\zeta,\beta_{\mathrm G},\Delta\)
+ & \raggedright Set \(p_0=R_0^{-4}\) and choose \(\zeta\) as
+   above. Take \(8\beta_{\mathrm G}/c_Q\le\zeta\). Shrink \(\Delta\) until the
+   partition-sum construction applies and
+   \(C'_{P,Q}\varepsilon_{\mathrm G}(\beta_{\mathrm G},\Delta)/(\beta_{\mathrm G}\Delta)\le1/(4Q)\).
+   \tabularnewline
+\raggedright \(\delta,\eta_0\)
+ & \raggedright Take \(\delta\le\Delta/4\). For interval counts
+   apply the arithmetic choices in the relevant base, reduce the
+   bandwidth if needed for the frequency map, and use
+   \(\eta_0=\delta/2\) for the resulting bandwidth. \tabularnewline
+\raggedright Depth cutoff
+ & \raggedright Impose the depth requirements in the partition-sum,
+   prediction and encoding arguments. The bound without deletions
+   adds a cutoff and determines the final decay rate.
+   \tabularnewline
+\hline
+\end{tabular}
+\caption{Order of the choices for the bandwidth and the depth cutoff.}
+\label{tab:fixed-ratio-parameters}
+\end{table}
+
+The choices in Table~\ref{tab:fixed-ratio-parameters} give a
+conservative extension rate. The separation threshold enters
+\(R_0\), which restricts \(\beta_{\mathrm G}\) through \(\zeta\).
+Already the condition \(\lfloor \beta_{\mathrm G}R_{\mathrm{cl}}/\pi^2\rfloor\ge1\) in the
+partition-sum proof requires \(\Delta\le C_{\mathrm{cl}}^{-3\pi^2/\beta_{\mathrm G}}\)
+for that proof's block count \(R_{\mathrm{cl}}\) and constant \(C_{\mathrm{cl}}\).
+
+\subsection{The Fourier sum}
+
+\begin{proof}[Proof of Theorem~\ref{thm:fourier-energy}]
+For a prescribed \(\varepsilon\), take the bandwidth \(\delta\)
+and depth threshold from Lemma~\ref{lem:fixed-entropy}.
+For the counting statement, give the set of frequencies in question
+the uniform distribution if it is nonempty. Its expected energy is
+at most \(V\), and its entropy is the logarithm of its cardinality.
+Apply the lemma with \(v=V\). The bandwidth and depth threshold
+are chosen before the distribution or \(V\), so the count holds
+for every \(V\ge1\) at each such depth.
+
+For the Fourier sum, use the counting bound with
+\(\varepsilon=c/2\) and reduce its bandwidth to \(\delta<1/2\).
+For nonzero \(f\) in this band, put \(s=s_Q(f)\) and \(m=k-s\).
+Since \(Q^s\le |f|\), we have \(m\ge k/2\).
+The first \(s\) phases vanish, and the shift identity after
+Lemma~\ref{lem:deleted-separation} gives
+\(\mathcal E_k(f)=\mathcal E_m(f/Q^s)\).
+The integer \(f/Q^s\) is not divisible by \(Q\), so the
+bound without deletions applies once \(k/2\) is above its depth
+threshold. For \(k/2\le m\le k\) we have \(G(m)\ge G(k)/4\)
+at effectively large \(k\): each factor in the numerator is at
+least half its value at \(k\), and the denominator is positive
+and at most its value at \(k\). Thus \(\mathcal E_k(f)\ge b_0G(k)\)
+uniformly across the nonzero band, for an effective \(b_0>0\).
+
+For each integer \(u\ge0\), the layer
+\(u\le\mathcal E_k(f)<u+1\) has at most \(e^{c(u+1)/2}\)
+frequencies by the counting bound with \(V=u+1\).
+The same threshold applies to every layer. Setting
+\(u_0=\lfloor b_0G(k)\rfloor\), we obtain
+\[
+ \sum_{0<|f|\le Q^{\delta k}} e^{-c\mathcal E_k(f)}
+ \le e^{c/2}\sum_{u\ge u_0} e^{-cu/2}
+ \le \frac{e^c}{1-e^{-c/2}}\,e^{-cb_0G(k)/2}.
+\]
+The threshold is the maximum of the counting, separation and
+logarithmic comparison thresholds above. This gives the required
+effectivity with \(b=cb_0/2\).
+\end{proof}
+
+The decay from the layer argument improves whenever the minimum
+nonzero energy on the band grows faster than \(G(k)\).
+For the \(4/3\) problem we formulate the linear case as follows.
+
+\begin{conjecture}[Linear minimum energy in base \(4/3\)]\label{conj:linear-energy}
+There exist \(a>0\) and \(0<\delta_*<1\) such that for all
+sufficiently large \(k\) and every integer \(f\) with
+\(0<|f|\le3^{\delta_*k}\), one has \(\mathcal E_k(f)\ge ak\)
+in base \((4,3)\).
+\end{conjecture}
+
+\begin{proposition}[Conditional power error]\label{prop:conditional-power}
+Assume Conjecture~\ref{conj:linear-energy}. Then there
+exist \(\eta_0,\xi>0\) such that, with \(n=\lceil\log_3 X\rceil\)
+and \(L=n+\ell\), the \(4/3\) survival count is
+\(X(2/3)^L(1+O(X^{-\xi}))\) uniformly over half-open intervals
+of length \(X\) and \(0\le\ell\le\eta_0 n\).
+\end{proposition}
+
+\begin{proof}
+Use the counting part of Theorem~\ref{thm:fourier-energy}
+with \(\varepsilon=c/2\), \(c=\pi^2/2\), and reduce the
+bandwidth to \(\delta\le\delta_*\). Summing the energy layers
+starting at \(\lfloor aL\rfloor\) bounds the corresponding
+nonzero Fourier sum by \(O(e^{-caL/2})\).
+The product and Selberg estimates in Section~\ref{sec:survival-43}
+then give relative error \(O(e^{-caL/2}+3^{\ell-\delta L})\).
+Taking \(\eta_0\le\delta/2\) makes the second term at most
+\(3^{-\delta n/2}\). Both errors are \(O(X^{-\xi})\), for example
+with \(\xi=\min\{ca/(2\log 3),\delta/2\}\).
+\end{proof}
+
+A lower bound \(\mathcal E_k(f)\gg k^\gamma\) on a fixed
+exponential band, with \(0<\gamma<1\), would give a relative
+error \(O(\exp(-b n^\gamma))\) by the same argument. For
+weighted automata, the analogous implication uses the
+energy bound in the grouped base in \eqref{eq:time-fourier-energy}.
+
+\subsection{Finite-depth energy minima in base 4/3}
+
+Table~\ref{tab:finite-depth-energy} gives the minimum energy on
+\(0<|f|\le3^D\) with \(D=k/6\). We enumerate the positive frequencies,
+using symmetry for negative frequencies. For each \(f\), compute the
+centered residues \(A_j\equiv f4^{-(k+1-j)}\pmod{3^j}\) and
+compare the exact integers \(\sum_{j=1}^k3^{2(k-j)}A_j^2\).
+Dividing by \(3^{2k}\) gives \(\mathcal E_k(f)\).
+The four minimum-to-depth ratios range from about \(0.0466\)
+to \(0.0494\). The four values illustrate the proposed linear
+scale over these depths. They give no asymptotic discrimination
+between linear and sublinear growth. The accompanying calculation is
+\texttt{reproduce\_43.py energy}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{ccrcc}
+\hline
+Depth \(k\) & \(D\) & Minimizing \(f>0\) & Minimum & \(\mathcal E_k(1)\) \\
+\hline
+24 & 4  & 42    & 1.1291 & 2.2464 \\
+36 & 6  & 429   & 1.6885 & 3.1994 \\
+48 & 8  & 97    & 2.3721 & 3.7694 \\
+60 & 10 & 21141 & 2.7961 & 6.0741 \\
+\hline
+\end{tabular}
+\caption{Exact band minima in base \(4/3\), with energies rounded
+for display. The band includes multiples of \(3\).}
+\label{tab:finite-depth-energy}
+\end{table}

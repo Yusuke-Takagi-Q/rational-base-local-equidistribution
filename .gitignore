@@ -1,0 +1,11 @@
+__pycache__/
+.DS_Store
+/latex/*.aux
+/latex/*.fdb_latexmk
+/latex/*.fls
+/latex/*.log
+/latex/*.out
+/latex/*.pdf
+/latex/*.synctex.gz
+/latex/*.toc
+/latex/*.xdv

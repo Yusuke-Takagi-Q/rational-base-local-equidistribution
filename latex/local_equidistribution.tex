@@ -1,0 +1,134 @@
+\section{A transfer principle for local equidistribution}\label{sec:transfer}
+
+\begin{lemma}[Interval comparison]\label{lem:interval-comparison}
+Let \(Z_L>0\) and \(0<X\le Q^L\), and let \(\mathcal I\) be a half-open
+interval of length \(X\). For any integer \(H\ge1\),
+\[
+ \left|\frac{Q^L S_L(\mathcal I)}{XZ_L}-1\right|
+ \ll \frac{Q^L}{HX}
+  +\left(1+\frac{Q^L}{HX}\right)
+       \sum_{0<|f|\le H}|\widehat\mu_L(f)|.
+\]
+The implied constant is absolute.
+\end{lemma}
+
+\begin{proof}
+If \(X=Q^L\), the interval contains every seed residue once.
+Otherwise its image on the circle has length \(u=X/Q^L\) and
+\(\mu_L\)-mass \(S_L(\mathcal I)/Z_L\). Apply Selberg's majorant and
+minorant of degree \(H\) to this arc \cite{Vaaler}. Their integrals
+are \(u+O(H^{-1})\), and their nonconstant coefficients have modulus
+at most \(u+O(H^{-1})\) by the \(L^1\) approximation error.
+If an arc endpoint meets the residue grid, move it into an adjacent
+gap while preserving the residues included and take the limit.
+Integrating the two comparisons against \(\mu_L\) and dividing by
+\(u\) proves the claim.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:energy-transfer}]
+Use Theorem~\ref{thm:fourier-energy} in base \((P^J,Q^J)\)
+with parameter \(c\) and bandwidth exponent \(\delta_*\).
+Choose \(0<\delta<\min(1,\delta_0,\delta_*)\). Since \(r_{\mathrm{pad}}<J\) and
+\(JK\ge L\), for large \(L\) the map \(f\mapsto \Delta_{\mathrm{lab}}Q^{r_{\mathrm{pad}}}f\) injects
+the nonzero frequencies \(|f|\le Q^{\delta L}\) into the theorem's
+band. Since \(L/J\le K<L/J+1\) and \(J\) is fixed,
+\(G(K)/G(L)\to1\). Also \(G(L)/\log L\to\infty\), so the
+energy estimate absorbs the polynomial prefactor and gives
+\[
+ \sum_{0<|f|\le Q^{\delta L}}|\widehat\mu_L(f)|\ll e^{-bG(L)}.
+\]
+Use Lemma~\ref{lem:interval-comparison} with
+\(H=\lfloor Q^{\delta L}\rfloor\) and \(X>Q^{n-1}\) to obtain
+\eqref{eq:transfer-relative-error}. In the stated range,
+\(\ell-\delta L\le-[\delta-(1-\delta)\eta_0]n\), while
+\(G(L)\asymp G(n)\).
+\end{proof}
+
+\section{The 4/3 survival count}\label{sec:survival-43}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main-43}]
+For the alphabet \(\{0,1\}\) in base \(4/3\), let \(\mu_L\) be the
+probability measure assigning equal mass to the surviving residue
+classes, scaled by \(3^L\) onto the circle. Equation~\eqref{eq:residue}
+gives, with phases in base \((4,3)\),
+\[
+ |\widehat\mu_L(f)|
+ = \prod_{j=1}^L |\cos(\pi x_j^{(L)}(f))|
+ \le \exp\bigl(-\tfrac{\pi^2}{2}\mathcal E_L(f)\bigr).
+\]
+For the inequality, on \(0\le y<\pi/2\) integrate
+\(\tan y\ge y\) to get \(\log\cos y\le-y^2/2\), and use
+continuity at \(y=\pi/2\).
+Proposition~\ref{prop:energy-transfer} applies with \(J=\Delta_{\mathrm{lab}}=1\)
+and \(A=0\). For its effective bandwidth exponent \(\delta\), the
+count has relative error
+\(O(e^{-bG(L)}+3^{\ell-\delta L})\), where \(\ell=L-n\).
+This proves the theorem with \(\eta_0=\delta/2\), and more generally
+throughout \(0\le\ell\le\eta n\) for each fixed
+\(\eta<\delta/(1-\delta)\).
+\end{proof}
+
+\section[Greedy words and finite Z-number candidates]
+{Greedy words and finite \texorpdfstring{\(Z\)}{Z}-number candidates}
+\label{sec:greedy-candidates}
+
+Let \(\mu_L\) be uniform on the seed residues of the length-\(L\)
+greedy prefixes, and write \(x_j=x_j^{(L)}(f)\) and
+\(c_j=Qx_{j+1}-Px_j\) for \(1\le j<L\). By \eqref{eq:residue},
+the phase at word position \(t\) is \(-x_{L-t}\) modulo one.
+
+\begin{renewalwindow}
+For fixed \(2\le Q<P<Q^2\) with \(\gcd(P,Q)=1\), there are computable
+\(B\ge1\), \(0<\rho<1\) and integers \(J_0\ge w\ge2\) such that
+\[
+ |\widehat\mu_L(f)|\le B\rho^{|S|}
+\]
+for every \(L\ge1\), \(f\in\Z\), and every set \(S\) of indices
+\(w-1\le j\le L-1\) with pairwise gaps at least \(J_0\) and
+\(|c_j|\ge1\).
+\end{renewalwindow}
+
+The condition on \(j\) says that the window of length \(w\) starting
+at \(t=L-j-1\) lies entirely within the word. This is the full-depth,
+threshold-one case of \cite[Lemma~4.1]{companion}.
+Appendix~\ref{app:renewal-window} gives a complete proof of the
+estimate used in Theorem~\ref{thm:greedy-candidates}.
+
+\begin{proof}[Proof of Theorem~\ref{thm:greedy-candidates}]
+Put \(M(f)=\#\{1\le j<L:c_j\ne0\}\). The centered digits are
+integers, so every nonzero one meets the threshold. At most
+\(w-2\) indices are ineligible. Of the remaining nonzero indices,
+some congruence class modulo \(J_0\) contains at least
+\((M(f)-(w-2))/J_0\) indices. With \(a=-\log\rho/J_0>0\),
+the renewal window estimate gives
+\[
+ |\widehat\mu_L(f)|\le B\,e^{a(w-2)}e^{-aM(f)}.
+\]
+
+To compare this loss with the energy, put \(q=Q/P<1\).
+The relation \(x_j=qx_{j+1}-c_j/P\) and the triangle inequality
+in the Euclidean norm give
+\[
+ (1-q)\sqrt{\mathcal E_L(f)}
+ \le |x_L|+P^{-1}\left(\sum_{j<L}|c_j|^2\right)^{1/2}
+ \le \tfrac12+\frac{P+Q}{2P}\sqrt{M(f)} .
+\]
+Squaring and using \((u+v)^2\le2u^2+2v^2\) gives
+\[
+ \mathcal E_L(f)\le C_0+C_1M(f),\qquad
+ C_0=\frac{P^2}{2(P-Q)^2},\qquad
+ C_1=\frac{(P+Q)^2}{2(P-Q)^2}.
+\]
+We may therefore take \(c=a/C_1\) and
+\(C=B\exp(a(w-2)+aC_0/C_1)\) in
+\(\lvert\widehat\mu_L(f)\rvert\le Ce^{-c\mathcal E_L(f)}\).
+All these constants are computable from \(P,Q\), using the
+choices in Appendix~\ref{app:renewal-window}.
+Proposition~\ref{prop:energy-transfer} with \(J=\Delta_{\mathrm{lab}}=1\)
+and \(A=0\) proves the result.
+\end{proof}
+
+The extension rate supplied by this argument comes from the
+arithmetic bandwidth for the renewal decay constant. The explicit
+depths and numerical upper bounds in \cite{companion} come from
+its separate estimates on renewal operators.

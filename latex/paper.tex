@@ -1,0 +1,1368 @@
+\documentclass[11pt]{amsart}
+\usepackage{amssymb}
+\usepackage[hidelinks]{hyperref}
+\DeclareFontShape{OMX}{cmex}{m}{n}{<-> cmex10}{}
+\raggedbottom
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem*{renewalwindow}{Renewal window estimate}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\e}[1]{e^{2\pi i #1}}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\newcommand{\wordweight}{\mathrm{wt}}
+
+\newcommand{\PaperTitle}{Arithmetic Fourier Energy and Local Equidistribution Beyond the Period Scale in Rational Bases}
+\title[Arithmetic Fourier energy and local equidistribution]{\PaperTitle}
+\author{Yusuke Takagi}
+\date{December 1, 2026}
+\thanks{DOI \href{https://doi.org/10.5281/zenodo.24738789}{10.5281/zenodo.24738789}.}
+\hypersetup{pdftitle={\PaperTitle},pdfauthor={Yusuke Takagi}}
+\subjclass[2020]{Primary 11A63, 11K16. Secondary 37B10, 68Q45}
+\keywords{Rational-base numeration, local equidistribution, Fourier energy, greedy expansions, finite-state languages}
+
+\begin{document}
+
+\begin{abstract}
+We prove an arithmetic Fourier energy theorem for rational
+bases \(P/Q>1\) with coprime \(P,Q\) and \(Q\ge2\). The quantitative Subspace Theorem
+and entropy bounds based on digit prediction and coding control
+the number of low-energy frequencies in an exponential band.
+A transfer principle turns Fourier decay in this energy into local
+equidistribution of rational-base seed residues. For intervals of
+length \(X\), it gives uniform relative asymptotics at depths
+\(L\) up to \((1+\eta_0)\lceil\log_Q X\rceil\) for an effective
+\(\eta_0>0\), where intervals cover a polynomially shrinking
+fraction of the residue period. In base \(4/3\) we give the conservative
+explicit extension rate \(\exp(-\exp(6\cdot10^{14}))\).
+
+We verify the decay by finite-state path exchanges and by renewal
+cancellation for greedy \(\beta\)-languages. The applications include
+the \(4/3\) survival count and a uniform asymptotic for finite-length
+\(Z\)-number candidates when \(\beta=P/Q\) and \(Q<P<Q^2\).
+We characterize the length residue classes for which the regular
+language asymptotic holds, and obtain local asymptotics for joint
+overlapping block counts. We also prove power savings for seeds that
+survive indefinitely in the \(4/3\) problem and a quantitative
+nonperiodicity bound for individual minimal words.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction and results}
+
+Fix coprime integers \(P>Q\ge2\). For an integer seed \(m\), set
+\(m_0=m\), \(m_{t+1}=\lceil Pm_t/Q\rceil\), and
+\(d_t=Qm_{t+1}-Pm_t\). Write \(\mathcal D=\{0,\ldots,Q-1\}\) and
+\(w_L(m)=d_0\cdots d_{L-1}\). For positive seeds these are the
+minimal-word prefixes of rational-base numeration
+\cite{AFS,AEV}. For \(t>e^e\) put
+\(G(t)=\log t\,\log\log t/\log\log\log t\).
+
+Each length-\(L\) word corresponds to a unique seed class
+modulo \(Q^L\). For a set \(W_L\subseteq\mathcal D^L\), the
+full-period density predicts \(X|W_L|/Q^L\) seeds in an interval
+of length \(X\). The period scale is the depth
+\(n=\lceil\log_Q X\rceil\), where \(Q^n\) and \(X\) are comparable.
+We study depths \(L=n+\lfloor\eta n\rfloor\) for fixed \(\eta>0\).
+The depth is still of order \(\log X\), while the fraction of the
+period covered by the interval is of order \(X^{-\eta}\). The \(4/3\)
+survival test and the greedy-prefix test for finite
+\(Z\)-number candidates are two examples.
+
+The method separates the arithmetic problem from the cancellation
+specific to each family of words. The arithmetic theorem controls
+low-energy frequencies using only \(P\) and \(Q\). The applications
+bound their Fourier coefficients in terms of this same energy,
+using path exchanges for automata and renewal cancellation for
+greedy words. The transfer principle then gives a common route
+from these bounds to uniform interval asymptotics.
+
+Theorem~\ref{thm:fourier-energy} and Proposition~\ref{prop:energy-transfer}
+give the common input for the \(4/3\) count, greedy candidates,
+and the automaton and block-count applications. Two further
+results use the same residue and phase recurrence.
+Proposition~\ref{prop:43} counts frequencies using selected blocks,
+with a separate placement argument to obtain explicit savings
+for the \(4/3\) upper bound. Theorem~\ref{thm:individual-orbit}
+uses the valuation-gap count from Lemma~\ref{lem:valuation-gap-scales}
+to lower-bound the number of digit disagreements between two
+translates of an individual orbit.
+
+\subsection{The arithmetic Fourier theorem}
+
+Our Fourier argument for intervals that occupy a shrinking fraction
+of a period uses a growing band of frequencies. The arithmetic
+theorem below bounds how many frequencies in an
+exponential band can have small energy and gives an effective bound
+for the sum of the corresponding exponential weights over
+nonzero frequencies.
+
+For \(1\le j\le k\), take the centered representative of
+\(fP^{-(k+1-j)}\) modulo \(Q^j\) and divide it by \(Q^j\).
+Denote the resulting phase by \(x_j^{(k)}(f)\). Negative powers
+in modular expressions are inverses.
+The squared phase loss is
+\[
+ \mathcal E_k(f)=\sum_{j=1}^k |x_j^{(k)}(f)|^2 .
+\]
+
+\begin{theorem}[Arithmetic Fourier energy]\label{thm:fourier-energy}
+For every \(\varepsilon>0\) there is an effective \(\delta>0\)
+such that for all effectively sufficiently large \(k\), and all
+\(V\ge1\),
+\[
+ \#\{f\in\Z: |f|\le Q^{\delta k},\ \mathcal E_k(f)\le V\}
+ \le \exp(\varepsilon V).
+\]
+Moreover, for every \(c>0\) there are effective \(\delta,b>0\)
+such that
+\[
+ \sum_{0<|f|\le Q^{\delta k}}\exp(-c\mathcal E_k(f))
+   \ll_{P,Q,c} \exp(-bG(k)).
+\]
+The implied constant and the threshold for \(k\) are effective.
+\end{theorem}
+
+Section~\ref{sec:energy-sketch} sketches the two entropy arguments
+in base \(4/3\), from the superposition of independent frequencies
+to the encoding of rare digit errors in nested intervals.
+
+Conjecture~\ref{conj:linear-energy} proposes a linear lower bound
+for the minimum nonzero energy in base \(4/3\) on an exponential
+band. Proposition~\ref{prop:conditional-power} shows that this
+bound would give a power-saving relative error in the \(4/3\)
+survival asymptotic.
+
+A pointwise input is the following digit bound, proved in
+Lemma~\ref{lem:deleted-separation}.
+For every integer \(u\) with \(Q\nmid u\), set
+\(c_j(u)=Qx_{j+1}^{(h)}(u)-Px_j^{(h)}(u)\) for \(1\le j<h\).
+Both the number of nonzero \(c_j(u)\) and \(\mathcal E_h(u)\)
+are at least \(bG(h)\), with effective \(b>0\) and an effective
+threshold in \(h\) depending only on \(P,Q\). An elementary zero-run
+argument gives order \(\log h\) as a lower bound for both quantities.
+The stronger bound gives the decay rate in the Fourier sum. The same
+lemma gives a logarithmic lower bound with an arbitrarily large fixed
+coefficient after controlled deletions, which is used in the entropy
+argument.
+
+\subsection{From energy decay to local equidistribution}\label{sec:transfer-statement}
+
+Assign nonnegative weights \(\wordweight_L(w)\) to the words of length \(L\).
+With the positive sign convention, their unnormalized Fourier transform is
+\[
+ \widehat{\wordweight}_L(f)=
+ \sum_{w\in\mathcal D^L}\wordweight_L(w)\e{f r_L(w)/Q^L},
+ \qquad Z_L=\widehat{\wordweight}_L(0).
+\]
+When \(Z_L>0\), let \(\mu_L\) be the probability measure assigning mass
+\(\wordweight_L(w)/Z_L\) at \(r_L(w)/Q^L\), so that
+\(\widehat\mu_L(f)=\widehat{\wordweight}_L(f)/Z_L\).
+For an interval \(\mathcal I\) write
+\(S_L(\mathcal I)=\sum_{m\in\mathcal I\cap\Z} \wordweight_L(w_L(m))\).
+
+\begin{proposition}[Local equidistribution from energy decay]\label{prop:energy-transfer}
+Fix a positive integer block length \(J\) and a positive integer
+frequency multiplier \(\Delta_{\mathrm{lab}}\). Fix constants
+\(C,c,\delta_0>0\) and \(A\ge0\).
+Put \(K=\lceil L/J\rceil\) and \(r_{\mathrm{pad}}=JK-L\). Suppose that for all
+sufficiently large \(L\) with \(Z_L>0\),
+\begin{equation}\label{eq:transfer-hypothesis}
+ |\widehat\mu_L(f)|\le C(1+L)^A
+ \exp\bigl(-c\mathcal E_K^{P^J,Q^J}(\Delta_{\mathrm{lab}}Q^{r_{\mathrm{pad}}}f)\bigr)
+ \qquad (0<|f|\le Q^{\delta_0 L}).
+\end{equation}
+There are \(\delta\in(0,1)\) and \(b>0\) such that, with
+\(n=\lceil\log_Q X\rceil\) and \(L=n+\ell\), \(\ell\ge0\), one has
+\begin{equation}\label{eq:transfer-relative-error}
+ S_L(\mathcal I)=\frac{XZ_L}{Q^L}
+ \left(1+O\bigl(e^{-bG(L)}+Q^{\ell-\delta L}\bigr)\right)
+\end{equation}
+uniformly over half-open intervals \(\mathcal I\) of length \(X\),
+for all sufficiently large \(X\). In particular, for any fixed \(0<\eta_0<\delta/(1-\delta)\), the
+relative error is \(O(e^{-b'G(n)})\) for some \(b'>0\) throughout
+\(0\le\ell\le\eta_0 n\). The parameters \(\delta,b\) and the implied
+constant in \eqref{eq:transfer-relative-error} depend only on
+\(P,Q,J,\Delta_{\mathrm{lab}},C,c,\delta_0,A\). The threshold for
+\eqref{eq:transfer-relative-error} can also depend on the starting depth
+in \eqref{eq:transfer-hypothesis}. For the reduced error
+\(O(e^{-b'G(n)})\), the constants and threshold may also depend on
+\(\eta_0\). These choices are effective given effective data in the
+hypothesis. At depths with \(Z_L=0\), the count is zero.
+\end{proposition}
+
+Taking \(\wordweight_L(w)\) to be the indicator of a word set recovers
+the full-period prediction for its seed count. We prove the
+proposition in Section~\ref{sec:transfer}.
+
+\subsection{The 4/3 survival count and greedy candidates}
+
+The \(4/3\) problem of Dubickas and Mossinghoff asks whether
+every positive integer seed eventually stops under the rule
+\(m\mapsto\lceil4m/3\rceil\), applied only when the current
+integer is congruent to \(0\) or \(2\) modulo \(3\)
+\cite[Section~1]{DM}. We count survivors over all integer seeds.
+Survival for \(L\) steps is equivalent to
+\(w_L(m)\in\{0,1\}^L\).
+
+\begin{theorem}[The \(4/3\) survival count]\label{thm:main-43}
+There are effective \(\eta_0,b>0\) such that, with
+\(n=\lceil\log_3 X\rceil\), the number of integer seeds surviving
+\(L\) steps in a half-open interval \(\mathcal I\) of length \(X\) is
+\[
+ X(2/3)^L\bigl(1+O(\exp(-bG(n)))\bigr)
+\]
+uniformly in \(\mathcal I\) and in the integers \(n\le L\le(1+\eta_0)n\).
+The implied constant and the threshold for \(X\) are effective.
+\end{theorem}
+
+At depth \(L\) the surviving integers occupy \(2^L\) residue
+classes modulo \(3^L\). For \(L=n+\lfloor\eta n\rfloor\) with
+fixed \(0<\eta\le\eta_0\), the theorem recovers their full-period
+density in an interval that covers only a fraction of order
+\(X^{-\eta}\) of that period. If \(s_{4/3}=\log_3 2\), counting a
+complete period at depth \(n\) gives the upper bound
+\(2^n=O(X^{s_{4/3}})\) for the number of surviving seeds in
+an interval of length \(X\). At depth \(n+\lfloor\eta n\rfloor\)
+the theorem improves the exponent to \(s_{4/3}-\eta(1-s_{4/3})\).
+Section~\ref{sec:explicit-43-rate} certifies the extension rate
+\(\eta=\exp(-\exp(6\cdot10^{14}))\) in base \(4/3\).
+Write \(\eta_{\mathrm{cert}}\) for this value. For
+\(n<1/\eta_{\mathrm{cert}}\) the certified depth range contains
+only \(L=n\). In particular, certifying even one extra digit requires
+\(\lceil\log_3 X\rceil\ge\lceil1/\eta_{\mathrm{cert}}\rceil\).
+This is a condition on the depth range. A small relative error
+also requires quantitative control at the given \(X\). The
+truncation term at \(L=n\) in the general transfer estimate
+\eqref{eq:transfer-relative-error} is \(3^{-\delta n}\), which
+becomes small only when \(\delta n\) is large. At the complete
+period \(X=3^n\), the residue bijection gives the exact count
+\(2^n\) at \(L=n\) for every half-open interval. The asymptotic relative error
+\(e^{-bG(n)}=n^{-b\log\log n/\log\log\log n}\) decays faster than
+every fixed inverse power of \(n\), with an effective \(b\).
+Proposition~\ref{prop:43} gives numerical power savings for the
+upper-bound problem by a separate argument:
+\(\kappa=3.3\cdot10^{-19}\) with an effective implied constant
+and \(\kappa=0.0082\) with an ineffective implied constant.
+
+For coprime integers \(2\le Q<P<Q^2\), put \(\beta=P/Q\) and
+let \(W_L\) be the length-\(L\) greedy digit prefixes of points
+in \([0,1)\) for \(T_\beta(x)=\beta x-\lfloor\beta x\rfloor\).
+A positive integer \(m\) is a length-\(L\) candidate if
+\(w_L(m)\in W_L\). Suppose \(\xi>0\) satisfies
+\(\{\xi\beta^t\}<1/Q\) for \(0\le t\le L\). Set
+\(a_t=\lfloor\xi\beta^t\rfloor\) and
+\(y_t=Q\{\xi\beta^t\}\in[0,1)\). Then
+\[
+ \beta y_t-y_{t+1}=Qa_{t+1}-Pa_t\in\Z.
+\]
+Thus \(y_{t+1}=T_\beta(y_t)\) and
+\(Qa_{t+1}-Pa_t=\lfloor\beta y_t\rfloor\in\mathcal D\), since
+\(\beta<Q\). This gives \(a_{t+1}=\lceil Pa_t/Q\rceil\), and the
+greedy digits of \(y_0\) give \(w_L(a_0)\). Conversely, for a
+length-\(L\) candidate \(m\) choose \(y_0\in[0,1)\) whose greedy
+prefix is \(w_L(m)\), and set \(y_t=T_\beta^t(y_0)\).
+The two recurrences give
+\(\beta(m_t+y_t/Q)=m_{t+1}+y_{t+1}/Q\) for \(0\le t<L\).
+Thus \(\xi=m+y_0/Q\) has integer part \(m\) and satisfies the
+confinement condition at every time \(0\le t\le L\).
+
+\begin{theorem}[Finite-length greedy candidates]\label{thm:greedy-candidates}
+There are effective \(\eta_0,b>0\) such that, for
+\(n=\lceil\log_Q X\rceil\) and integers \(n\le L\le(1+\eta_0)n\),
+\[
+ \#\{m\in\mathcal I\cap\Z_{>0}:w_L(m)\in W_L\}
+ =\frac{X|W_L|}{Q^L}\bigl(1+O_{P,Q}(e^{-bG(n)})\bigr)
+\]
+uniformly over half-open intervals \(\mathcal I\subset(0,\infty)\)
+of length \(X\). The implied constant and the threshold for \(X\)
+are effective.
+\end{theorem}
+
+The conclusion includes the classical base \(3/2\) of Mahler's
+\(Z\)-number problem \cite{Mahler}. Put \(a=\log_Q\beta\). For any
+fixed \(0<\eta<\min\{\eta_0,a/(1-a)\}\), take
+\(L=n+\lfloor\eta n\rfloor\). Since \(|W_L|\asymp\beta^L\), the
+number of finite candidates in an interval of length \(X\) is
+\(O(X^{a-\eta(1-a)})\). The same upper bound holds for positive
+real numbers satisfying the confinement condition at all times.
+Indeed, the ceiling recurrence fixes every \(a_t\) from \(a_0\),
+so two such numbers with the same integer part differ by less than
+\(\beta^{-t}/Q\) for every \(t\). The seed \(a_0=0\) would give
+\(a_t=0\) for all \(t\), which is impossible for \(\xi>0\).
+Passing to integer parts enlarges the interval by a bounded length.
+The companion paper \cite{companion} gives power-saving upper bounds
+using selected blocks and renewal estimates, including numerical
+bounds in base \(3/2\). Here the renewal window estimate is shared
+with that paper, and the arithmetic Fourier theorem yields the
+relative asymptotic.
+
+\subsection{Finite-state and weighted counts}
+
+For a regular language \(\mathcal L\) write
+\(\mathcal L_L=\mathcal L\cap\mathcal D^L\).
+Theorem~\ref{thm:regular-residues} characterizes the asymptotic
+by length modulo a common multiple of the component periods.
+On each residue with infinitely many accepted lengths, the
+criterion is whether an accepting path of that length residue
+can visit a component of Perron root greater than one.
+
+Trim the partial deterministic automaton for \(\mathcal L\)
+by retaining states on paths from the initial state to an
+accepting state.
+
+\begin{theorem}\label{thm:fixed-ratio}
+Let \(P>Q\ge2\) be coprime and let \(\mathcal L\subset\mathcal D^*\)
+be accepted by a partial deterministic automaton whose trimmed
+adjacency matrix is primitive and has Perron root greater than one.
+There are effectively computable \(\eta_0,b>0\) such that, with
+\(n=\lceil\log_Q X\rceil\), uniformly over integers
+\(n\le L\le(1+\eta_0)n\) and half-open intervals
+\(\mathcal I\) of length \(X\),
+\[
+ \#\{m\in\mathcal I\cap\Z:w_L(m)\in\mathcal L_L\}
+ = \frac{X|\mathcal L_L|}{Q^L}\bigl(1+O(\exp(-bG(n)))\bigr).
+\]
+The implied constant and the threshold are effective.
+\end{theorem}
+
+\begin{corollary}\label{cor:fixed-survival}
+For a fixed alphabet \(D\subseteq\mathcal D\) with \(|D|\ge2\),
+the survival count for \(D^L\) is
+\(X(|D|/Q)^L(1+O(\exp(-bG(n))))\) in the same range,
+uniformly in the interval and the depth.
+\end{corollary}
+
+In base \(4/3\), if the prefix uses only \(0,1\) and avoids
+\(11\), the automaton with states recording whether the last letter
+was \(1\) has adjacency matrix \(\left(\begin{smallmatrix}1&1\\1&0
+\end{smallmatrix}\right)\). It is primitive, and
+\(|\mathcal L_L|=F_{L+2}\), where \(F_0=0,F_1=1\).
+Thus the main term is \(XF_{L+2}/3^L\).
+
+Section~\ref{sec:fixed-ratio} transfers the arithmetic Fourier
+bound to automata using two distinct words through the same
+endpoints of a window.
+
+For the weighted formulation take nonnegative matrices \(A_d\)
+on a finite state set and nonnegative vectors \(u,v\). Put
+\[
+ \wordweight_L(w)=u^\top A_{w_0}\cdots A_{w_{L-1}}v.
+\]
+The same notation applies to \(A_{t,d}\) in the time-dependent case.
+For time-dependent weights let \(A_t=\sum_d A_{t,d}\).
+A window starting at \(t_0\) of length \(J_{t_0}\) has strength
+\(\gamma_{t_0}>0\) if, for each positive entry of
+\(A_{t_0}\cdots A_{t_0+J_{t_0}-1}\), two distinct label words each contribute
+at least \(\gamma_{t_0}\) times that entry. Set \(\gamma_{t_0}=0\) if no
+window is specified. Such strengths lie in \([0,1/2]\).
+We use only windows of length bounded by a fixed \(J_*\).
+
+\begin{theorem}\label{thm:time}
+Suppose that for some integer \(N_0\ge1\) and some
+\(0<\gamma_*\le1/2\), every \(N_0\) consecutive start positions
+contain a window of strength at least \(\gamma_*\).
+There are effective \(\eta_0,b>0\) such that, for
+\(n=\lceil\log_Q X\rceil\) and \(L=n+\ell\) with
+\(0\le\ell\le\eta_0 n\), uniformly over half-open intervals of
+length \(X\),
+\[
+ S_L(\mathcal I)=\frac{XZ_L}{Q^L}\bigl(1+O(\exp(-bG(n)))\bigr).
+\]
+The constants and the threshold for \(X\) are effective and
+uniform over schedules with the specified parameters. In particular,
+\(S_L(\mathcal I)\ll Z_L Q^{-\ell}\) throughout this range.
+If also \(Z_{n+\ell}\ll Q^{\sigma\ell}Z_n\) with \(\sigma<1\)
+in this range, then there exist effective \(\eta,\kappa>0\)
+given the bounds in the hypotheses, with
+\[
+ S_{n+\lfloor\eta n\rfloor}(\mathcal I)\ll Z_n X^{-\kappa}.
+\]
+\end{theorem}
+
+The constants depend on the window parameters
+\(J_*,N_0,\gamma_*\) and the base. The proof uses one such
+window per aligned block of \(N_0+J_*-1\) steps.
+
+Theorems~\ref{thm:letter-local} and~\ref{thm:block-types}
+give local asymptotics for the frequency of a specified letter
+and for joint overlapping block counts in the interior of the
+frequency simplex. Corollary~\ref{cor:typical-blocks} gives a
+power-saving exceptional set of seeds for each target tolerance
+at a depth \(\lfloor(1+\eta)\log_Q m\rfloor\), with one positive
+\(\eta\) for each fixed block size, independent of that tolerance.
+This is a finite-prefix result over a population of seeds. The
+normality conjecture of Andrieu, Eliahou and Vivion concerns the
+limiting block frequencies along each fixed positive seed \cite{AEV}.
+
+\subsection{Power savings for general stationary automata}
+
+Let \(\mathcal L\subset\mathcal D^*\) be a prefix-closed regular language
+and write \(\mathcal L_L=\mathcal L\cap\mathcal D^L\).
+Use a partial deterministic automaton whose states are all reachable
+and accepting, with illegal transitions deleted. If \(\Lambda\)
+is its largest component Perron root, then
+\(\limsup_L |\mathcal L_L|^{1/L}=\Lambda\).
+The residue bijection gives precisely \(|\mathcal L_n|\) admissible
+seeds in \([1,Q^n]\) at length \(n\). In particular, the exponent
+\(\sigma_\Lambda=\log_Q\Lambda\) cannot be lowered at that length on the strength
+of the prefix constraint alone.
+
+\begin{theorem}\label{thm:regular}
+Suppose \(1<\Lambda<Q\). There are effective \(\eta,\kappa>0\) such that,
+with \(n=\lceil\log_Q X\rceil\) and \(L=n+\lfloor\eta n\rfloor\),
+every interval \(\mathcal I\) of length \(X\ge2\) satisfies
+\[
+  \#\{m\in\mathcal I\cap\Z:w_L(m)\in\mathcal L_L\}
+    \ll X^{\sigma_\Lambda-\kappa}.
+\]
+The implied constant is effective.
+\end{theorem}
+
+We prove this as a consequence of the weighted bound in
+Section~\ref{sec:stationary-savings}.
+
+For a residue-restricted ceiling iteration, a step is allowed
+when \(m_t\bmod Q\) belongs to a set \(S\subsetneq\mathcal D\).
+Since \(d_t\equiv-Pm_t\bmod Q\), survival for \(L\) steps is
+membership in \(D_S^L\), where
+\(D_S=\{(-Ps)\bmod Q:s\in S\}\).
+In the \(4/3\) example above, \(S=\{0,2\}\) and \(D_S=\{0,1\}\).
+
+\begin{corollary}\label{cor:survival}
+For \(2\le |S|<Q\), the number of seeds in an interval of
+length \(X\) that survive for \(n+\lfloor\eta n\rfloor\) steps is
+\(O(X^{\log_Q|S|-\kappa})\) with effective \(\eta,\kappa>0\).
+This also bounds the number of seeds that survive indefinitely.
+In the \(4/3\) problem the comparison exponent is \(\log_3 2\).
+Proposition~\ref{prop:43} gives an explicit \(\kappa\).
+\end{corollary}
+
+Corollary~\ref{cor:fixed-survival} supplies this saving directly.
+For each admissible fixed \(\eta\) it gives
+\(\kappa=\eta(1-\log_Q|S|)\). Theorems~\ref{thm:regular}
+and~\ref{thm:weighted} extend power-saving bounds to stationary
+automata satisfying their component hypotheses, including periodic
+and reducible automata. The selected-block argument is used
+in Proposition~\ref{prop:43} to give numerical exponents.
+
+For stationary weights let \(A=\sum_d A_d\), discard states
+lying on no path from the support of \(u\) to that of \(v\), and
+let \(\Lambda\) denote the largest component Perron root.
+
+In the primitive case with two closed walks of equal length
+and distinct label words at a common vertex, the stronger
+asymptotic follows from the window theorem
+(Corollary~\ref{cor:primitive-weighted-asymptotic}).
+
+\begin{theorem}\label{thm:weighted}
+Assume \(0<\Lambda<Q\). If \(\Lambda\ge1\), suppose that every
+component of root \(\Lambda\) contains two closed walks at the
+same vertex, of the same length, with distinct label words. Then for
+\(L=n+\lfloor\eta n\rfloor\), \(n=\lceil\log_Q X\rceil\),
+\[
+ S_L(\mathcal I)\ll X^{\log_Q\Lambda-\kappa}
+\]
+for some \(\eta,\kappa>0\), uniformly in intervals of length \(X\).
+For algebraic weights all constants are effective.
+\end{theorem}
+
+At \(1\le\Lambda<Q\), a single loop of weight \(\Lambda\)
+on label \(0\) gives \(S_L(\mathcal I)\ge\Lambda^L\) on
+intervals containing \(Q^L\). Thus the Perron root alone
+does not give a saving in this range.
+
+The existence of a single indefinitely surviving positive seed
+in the \(4/3\) problem remains open. The conjecture of Andrieu,
+Eliahou and Vivion concerns normality for each individual minimal
+word \cite{AEV}. For an individual orbit, the valuation-gap lemma
+from the arithmetic proof also applies to the signed difference
+of two time translates of the same orbit. This gives
+Theorem~\ref{thm:individual-orbit}, a finite-prefix Hamming-distance
+bound uniform over shifts up to the square root of the prefix length.
+
+\paragraph{Related work.}
+Akiyama, Marsault and Sakarovitch study the subtrees of the rational-base
+representation tree and their bottom words \cite{AMS}. The survival
+test here restricts the labels along the bottom path from each seed.
+Morgenbesser, Steiner and Thuswaldner study digit patterns in the finite
+representations of integers \cite{MST}. Our counts concern prefixes
+along the forward ceiling orbit. For Mahler's original problem and its
+rational-base connections, see \cite{Mahler,AkiyamaZ} and
+\cite[Section~3.2]{BugeaudBook}. For Mahler's base \(3/2\),
+Flatto used \(\beta\)-transformations to bound the number of
+\(Z\)-numbers up to \(X\) by \(O(X^{\log_2(3/2)})\)
+\cite{FlattoZ}; see also \cite[Section~2]{DM}.
+For coprime \(2\le Q<P<Q^2\), the bound \(O(X^{\log_Q(P/Q)})\)
+for \(Z_{P/Q}\)-numbers follows from the theorem of Flatto, Lagarias
+and Pollington with the interval \([0,1/Q)\)
+\cite[Theorem~1.1]{FLP}.
+The greedy word count has order \((P/Q)^L\), as shown in
+Appendix~\ref{app:renewal-window}, so the main term in
+Theorem~\ref{thm:greedy-candidates} at \(L=n\) has the same exponent
+\(\log_2(3/2)\) in Mahler's base. The theorem gives a relative
+asymptotic for finite candidates on translated intervals and at
+depths beyond \(n\). Dubickas and Mossinghoff use forbidden words
+and admissible residue classes to enumerate finite candidates
+\cite[Section~4]{DM}. The fractional-part confinement results in
+\cite{DM,FLP,DubickasConfinement} concern the real orbits \(\{\xi(P/Q)^t\}\).
+
+Dubickas and Mossinghoff pose the \(4/3\) stopping problem in
+\cite[Section~1]{DM}. Their computational search in base \(4/3\)
+excludes \(Z_{4/3}\)-numbers in \([1,10^{32}]\)
+\cite[Table~4 and Theorem~5.1]{DM}. For the stopping
+problem, the \(2^n\) admissible residues in a period of length \(3^n\)
+give the baseline upper bound \(O(X^{\log_3 2})\).
+Proposition~\ref{prop:43} gives explicit savings in this exponent.
+
+In base \(4/3\) the seed measure comes from independent binary
+choices with deterministic weights \(-3^t4^{-(t+1)}\) modulo
+\(3^L\). Tao's Syracuse offset involves inverse powers of
+\(2\) with random cumulative exponents \cite[(1.29)]{TaoCollatz}.
+In both problems cancellation depends on phases staying away from
+integers. Tao uses a two-dimensional renewal process and proves
+pointwise \(O_A(n^{-A})\) decay for each \(A>0\) on frequencies
+prime to \(3\) modulo \(3^n\) \cite[Proposition~1.17 and Section~7]{TaoCollatz}.
+For the \(4/3\) seed measure a nonzero centered digit forces
+at least one of two adjacent phases away from the integers.
+Theorem~\ref{thm:fourier-energy} gives an \(\exp(-bG(k))\)
+bound for the absolute Fourier sum over \(0<|f|\le3^{\delta k}\)
+at depth \(k\), using the energy of this deterministic phase
+sequence. The two estimates concern different measures and
+frequency ranges.
+
+The scale \(\log\log N/\log\log\log N\) also occurs in lower
+bounds for nonzero digits in two multiplicatively independent
+integer bases \cite[Theorem~1]{Stewart} and in the fixed-\(S\)
+digit bound for integral \(S\)-units \cite[Corollary~1.5]{BugeaudKaneko}.
+Those proofs use estimates for linear forms in logarithms. In
+Lemma~\ref{lem:deleted-separation}, tuples of dimension growing
+at this scale, with \(N\) replaced by the depth, describe long
+runs of zero centered digits. We use a quantitative subspace
+cover and count how many geometric scales each covering subspace
+can contain by comparing valuation gaps.
+
+The phases also relate to exponential sums along multiplicative
+orbits, from Korobov's work on periodic fractions \cite{Korobov}
+to subgroup and incomplete exponential-sum estimates for composite
+moduli \cite{BourgainChang}. Bourgain, Lindenstrauss, Michel and
+Venkatesh study effective orbit distribution for the two
+multiplication maps on the circle \cite{BLMV}. In our energy
+sum both the exponent of \(P^{-1}\) and the modulus \(Q^j\)
+vary with \(j\). The arithmetic estimate counts frequencies for
+which the aggregate squared distance to integers across these
+nested moduli is small.
+
+For comparison, the Chung--Diaconis--Graham process
+\cite{CDG,EberhardVarju} with multiplier \(4\) and independent uniform
+digits \(D_i\in\{0,1\}\) satisfies \(U_{i+1}=4U_i+D_i\bmod q\).
+Starting at zero, its law is the distribution modulo \(q\) of
+integers with independent base-\(4\) digits in \(\{0,1\}\). This is
+related to the distribution of integers with missing digits
+\cite{EMS} and to the entropy of the corresponding self-similar
+measure \cite{EberhardVarju}. For \(q=3^s\), a Fourier coefficient
+of this walk uses phases \(f4^i/3^s\) modulo one. For \(3\nmid f\),
+their reduced denominator stays \(3^s\) throughout the walk.
+In the \(4/3\) survival measure, the phases at such a frequency
+have reduced denominators \(3^j\) at successive indices \(j\).
+In fact, for \(L\ge s\), projecting the survival residues modulo
+\(3^s\) erases all digits after the first \(s\) and leaves exactly
+\(2^s\) residues.
+The fixed-modulus walk keeps accumulating digits at every step.
+Theorem~\ref{thm:fourier-energy} uses the change in denominators.
+A mixing estimate for the walk would require control of the
+fixed-denominator phases. The sharp total-variation mixing time
+for moduli with suitably generic digits is the subject of
+\cite[Open Problem~8.2]{EberhardVarju}.
+
+\subsection{Effectivity of the estimates}
+
+Table~\ref{tab:effectivity} distinguishes explicit exponents from
+computable thresholds and implied constants. In the phase-separation
+proof, the quantitative Subspace Theorem supplies a height cutoff
+and a bound on the number of covering subspaces. The number of
+geometric scales per subspace is bounded independently of its
+equations. The larger numerical exponent in
+Proposition~\ref{prop:43} uses a separate placement argument.
+Its threshold depends on the slopes of exceptional lines in
+Lemma~\ref{lem:any-placement}.
+
+\begin{table}[ht]
+\centering
+\small
+\renewcommand{\arraystretch}{1.25}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}p{0.26\linewidth}p{0.24\linewidth}p{0.44\linewidth}@{}}
+\hline
+\textbf{Result} & \textbf{Effective output} & \textbf{Input governing the threshold} \tabularnewline
+\hline
+\raggedright Fourier energy, Theorem~\ref{thm:fourier-energy}
+ & \raggedright Bandwidth, thresholds and implied constants
+ & \raggedright Lemma~\ref{lem:deleted-separation} uses a height cutoff and subspace count.
+   The partition sum and entropy bounds use explicit inequalities. \tabularnewline
+\raggedright Local counts, Theorems~\ref{thm:fixed-ratio} and~\ref{thm:time}
+ & \raggedright Extension rate, thresholds and implied constants
+ & \raggedright The arithmetic Fourier theorem and quantitative window strengths.
+   In the fixed-weight case these are obtained from the labeled
+   support and bounds on the positive weights. \tabularnewline
+\raggedright Greedy candidates, Theorem~\ref{thm:greedy-candidates}
+ & \raggedright Extension rate, thresholds and implied constants
+ & \raggedright The arithmetic Fourier theorem and the effective
+ renewal window estimate proved in Appendix~\ref{app:renewal-window}. \tabularnewline
+\raggedright Stationary savings, Theorems~\ref{thm:regular} and~\ref{thm:weighted}
+ & \raggedright Exponents and implied constants for algebraic weights
+ & \raggedright The arithmetic Fourier theorem, component power bounds,
+   and Perron root comparisons. \tabularnewline
+\raggedright Individual orbits, Theorem~\ref{thm:individual-orbit}
+ & \raggedright Constant and depth threshold
+ & \raggedright The quantitative subspace count and the growth bound
+   for the orbit of the specified seed. \tabularnewline
+\raggedright Numerical \(4/3\) savings, Proposition~\ref{prop:43}
+ & \raggedright Both exponents explicit
+ & \raggedright The smaller saving uses effective placement. The larger uses
+   Lemma~\ref{lem:any-placement}, with an ineffective implied constant. \tabularnewline
+\hline
+\end{tabular}
+\caption{Effectivity of the proofs.}
+\label{tab:effectivity}
+\end{table}
+
+\section{Residues and phases}\label{sec:residues}
+
+The arithmetic below also applies to any fixed alphabet of integers
+forming a complete residue system modulo \(Q\). This is useful when
+several steps are grouped into one. Iteration of the defining
+recurrence shows that the seed class of \(w\) is
+\begin{equation}\label{eq:residue}
+ r_L(w)\equiv-\sum_{t<L}w_t Q^tP^{-(t+1)}\pmod{Q^L}.
+\end{equation}
+Negative powers here are modular inverses. The first different
+letter of two words proves injectivity, hence bijectivity.
+For a scale \(K\), let \(A_j(f)\) be the representative of
+\(fP^{-(K+1-j)}\) modulo \(Q^j\) in the centered interval
+\([-Q^j/2,Q^j/2)\). Put
+\[
+ x_j(f)=A_j(f)/Q^j,\qquad Y_j(f)=P^{K+1-j}A_j(f).
+\]
+Write \(x_j^{(K)}\) to specify the scale. Then
+\[
+ c_j(f)=Qx_{j+1}(f)-Px_j(f)\in\Z,\qquad
+ Y_{j+1}(f)-Y_j(f)=Q^jP^{K-j}c_j(f).
+\]
+In particular \(|c_j|<P\).
+
+Grouping a word \(w=w_0\cdots w_{J_{\mathrm g}-1}\) of length \(J_{\mathrm g}\) replaces
+it by the integer label
+\[
+ a(w)=\sum_{i<J_{\mathrm g}}w_iQ^iP^{J_{\mathrm g}-1-i},
+ \qquad (P',Q')=(P^{J_{\mathrm g}},Q^{J_{\mathrm g}}).
+\]
+The labels form a complete residue system modulo \(Q^{J_{\mathrm g}}\):
+for two distinct words, the first different letter gives a
+nonzero difference after cancellation of its power of \(Q\)
+and reduction modulo \(Q\). Grouping in \eqref{eq:residue} gives
+the same seed residue, with these labels and base pair.
+
+
+\input{fixed_ratio_proof}
+\input{local_equidistribution}
+\input{fixed_ratio_applications}
+\input{fixed_ratio_extensions}
+
+\section{Fourier estimates on selected blocks}\label{sec:selected-blocks}
+
+For nonnegative word weights \(\wordweight_L(w)\), use the
+transform \(\widehat{\wordweight}_L(f)\) and total mass \(Z_L\) defined in Section~\ref{sec:transfer-statement}.
+Write \(L=n+\ell\) and \(H_{\mathrm F}=Q^\ell\).
+A Fej\'er kernel of order \(H_{\mathrm F}\), centered at the midpoint of
+the arc containing \(\mathcal I/Q^L\), is at least \(4H_{\mathrm F}/\pi^2\)
+on that arc. A residue modulo \(Q^L\) has at most one
+representative in the half-open interval \(\mathcal I\),
+since \(X\le Q^L\). Consequently
+\begin{equation}\label{eq:fejer}
+ S_L(\mathcal I)\le\frac{\pi^2}{4H_{\mathrm F}}
+     \left(Z_L+2\sum_{0<f<H_{\mathrm F}}|\widehat{\wordweight}_L(f)|\right).
+\end{equation}
+Indeed the kernel is \(H_{\mathrm F}^{-1}|\sin(\pi H_{\mathrm F}x)/\sin(\pi x)|^2\)
+on \(|x|\le1/(2H_{\mathrm F})\). The frequency in \eqref{eq:fejer} has a
+unique representation \(f=Q^{L-k}f'\) with \(k=n+d\),
+\(1\le d\le\ell\), \(0<f'<Q^d\) and \(Q\nmid f'\).
+
+For a block \([u,v)\) of length \(h\), with \(1\le u<v\le K\),
+and cutoff \(E<Q^v\), call it good if no integers \(U,e\) satisfy
+\begin{equation}\label{eq:bad}
+ 0<|e|\le E,\quad 0<|U|<P^{K+1-v}Q^v,\quad
+ P^{K+1-u}\mid U,\quad Q^v\mid U-e .
+\end{equation}
+On a good block the centered word determines \(f'\in[0,E]\cap\Z\).
+A collision between \(f'_1,f'_2\) gives
+\(U=Y_u(f'_1)-Y_u(f'_2)=Y_v(f'_1)-Y_v(f'_2)\)
+and \(e=f'_1-f'_2\). The phase recurrence makes the
+difference constant across the block. The bound at its right
+endpoint is strict because the centered representatives lie
+in a half-open interval of length \(Q^v\).
+Since \(Y_j(f')\equiv f'\pmod{Q^j}\), the congruences and
+\(0<|e|<Q^v\) ensure \(U\ne0\).
+
+\begin{lemma}[Effective placement]\label{lem:placement}
+Put \(\vartheta=\log_P Q\) and fix \(\vartheta<B_{\mathrm{pl}}<1\).
+For cutoff \(E=Q^d\), \(d\ge1\), use \(h=\lceil B_{\mathrm{pl}}d\rceil+2\).
+Starting at an integer \(j_0\ge1\) with \(j_0+h>d\), one can find a
+good block contained in \([j_0,j_{\mathrm{end}})\) whenever
+\(j_{\mathrm{end}}\le K\), where
+\[
+ j_{\mathrm{end}}=\max\{j_0+h,\lfloor(j_0+B_{\mathrm{pl}}d)/(1-B_{\mathrm{pl}})\rfloor+1\}.
+\]
+If searches restart at the previous block's right endpoint, the
+\(M_{\mathrm{sel}}\)-th search endpoint is at most
+\((1-B_{\mathrm{pl}})^{-M_{\mathrm{sel}}}(j_0+d)+O_{B_{\mathrm{pl}},M_{\mathrm{sel}}}(1)\).
+\end{lemma}
+
+\begin{proof}
+For a run of bad blocks with starts \(j_{\mathrm{first}},\ldots,t\), choose witnesses
+to \eqref{eq:bad}. For witnesses \((U,e)\), \((U',e')\) at
+starts \(u,u+1\), both \(U,U'\) are divisible by \(P^{K-u}\),
+and \(U\equiv e,\ U'\equiv e'\pmod{Q^{u+h}}\).
+Thus \(Ue'-U'e\) is divisible by \(P^{K-u}Q^{u+h}\).
+The two size bounds in \eqref{eq:bad} show that the absolute
+value of the quotient is less than \(EP^{1-h}(1+Q/P)\).
+Since \(E=Q^d\), \(h\ge B_{\mathrm{pl}}d+2\), and
+\(P^{B_{\mathrm{pl}}}>Q\), this is less than
+\((1+Q/P)/P<1\). Thus all witnesses have the same slope
+\(U/e\). Every tested start is at least \(j_0\), so its right
+endpoint exceeds \(d\). At the first start the slope has magnitude at least
+\(P^{K+1-j_{\mathrm{first}}}/E\). At the last start it is less than
+\(P^{K+1-t-h}Q^{t+h}\). Hence
+\((1-\vartheta)(t+h)<j_{\mathrm{first}}+\vartheta d\).
+If all starts from \(j_0\) to \(j_{\mathrm{end}}-h\) were bad,
+this would contradict the definition of \(j_{\mathrm{end}}\),
+using \(B_{\mathrm{pl}}>\vartheta\). Finally, for \(\chi=(1-B_{\mathrm{pl}})^{-1}\),
+\(j_{\mathrm{end}}+d\le \chi(j_0+d)+3\). Iteration proves the stated bound.
+\end{proof}
+
+\begin{lemma}[Placement in arbitrary long intervals]\label{lem:any-placement}
+Fix \(\vartheta<B_{\mathrm{pl}}<1\) and positive \(\alpha_1,\alpha_2\).
+Suppose \(K\le2n-1\), \(\alpha_1 n\le d_{\mathrm{cut}}\le\alpha_2 n\)
+and \(h=\lceil B_{\mathrm{pl}} d_{\mathrm{cut}}\rceil\). For all sufficiently large \(n\),
+every block \([u,v)\) of length \(h\) with \(1\le u<v\le K\)
+and \(v>d_{\mathrm{cut}}\) is good for cutoff \(Q^{d_{\mathrm{cut}}}\).
+The threshold may be ineffective.
+\end{lemma}
+
+\begin{proof}
+Write \([U]_P\) for the product of the prime powers in \(U\)
+supported on primes dividing \(P\). Since \(K+1-u\ge v-u=h\),
+a witness satisfies
+\[
+ |U|\ge P^h>Q^{d_{\mathrm{cut}}}\ge |e|,\qquad
+ [U]_P[U-e]_Q>P^h|U|.
+\]
+Also \(|U|<P^{K+1}\le P^{2n}\).
+With \(\epsilon_{\mathrm{pl}}=(B_{\mathrm{pl}}-\vartheta)\alpha_1/2>0\) we have
+\(P^h/Q^{d_{\mathrm{cut}}}\ge |U|^{\epsilon_{\mathrm{pl}}}\). There are finitely many pairs
+\(0<|e|<|U|\) with
+\([U]_P[U-e]_Q\ge |e|\,|U|^{1+\epsilon_{\mathrm{pl}}}\).
+For completeness, apply the projective \(p\)-adic Subspace
+Theorem \cite[Theorem~7.2.2]{BG}, using the forms \(U,e\) at
+infinity and at primes dividing \(P\), and \(U-e,e\) at primes
+dividing \(Q\). Their product of absolute values is at most
+\(|Ue|/([U]_P[U-e]_Q)\le |U|^{-\epsilon_{\mathrm{pl}}}\).
+Passing to a primitive pair does not increase this product, since
+the product of the absolute values of a positive common divisor
+over these places is at least one. For a primitive pair the local
+sup norms at finite places are one, and the norm at infinity is
+its projective height \(H_{\mathrm{proj}}\le |U|\). The normalized product in
+the theorem is therefore at most \(|U|^{-\epsilon_{\mathrm{pl}}}/H_{\mathrm{proj}}^2\),
+which is strictly less than \(H_{\mathrm{proj}}^{-2-\epsilon_{\mathrm{pl}}/2}\) since \(|U|>1\).
+The forms at each place are linearly independent, so the theorem
+gives finitely many rational lines. On a line
+\(U=\lambda e\) with \(|\lambda|>1\), the inequality
+\([U]_P[U-e]_Q\le|U|\,|U-e|\) gives
+\[
+ |U|^{\epsilon_{\mathrm{pl}}}\le |U-e|/|e|=|\lambda-1|.
+\]
+Each fixed line thus bounds the size of the original integer
+\(U\), even before division by the common divisor.
+The maximum over the finite cover is independent of \(n,K,u,v\).
+It depends on the slopes of the lines, whose heights the
+qualitative theorem used here does not bound effectively.
+The inequality \(|U|\ge P^h\) eventually exceeds that maximum.
+\end{proof}
+
+For a word of centered digits let \(g_J\) be the largest number of
+nonzero positions separated by at least \(J\). This depends only
+on the residues \(c_j\bmod P\). For each word of \(h\) residues
+there are at most \(h+1\) centered words. To see this, run
+the inverse maps \(y\mapsto [(Qy-r)/P]_{[-1/2,1/2)}\) from the
+terminal phase. Each map is globally injective on \([-1/2,1/2)\)
+and has at most one cut. Each new cut pulls back to at most one
+point in the current partition. The centered word is constant
+on each of the at most \(h+1\) resulting half-open pieces.
+If \(0<a_{\mathrm{sel}}\le1\), \(1<\lambda\le P\) and
+\begin{equation}\label{eq:pressure}
+ \lambda^{-1}+(P-1)P^{J-1}a_{\mathrm{sel}}\lambda^{-J}\le1 ,
+\end{equation}
+the total of \(a_{\mathrm{sel}}^{g_J}\) over centered words of length \(h\)
+is at most \((h+1)\lambda^h\). Indeed, for residues a greedy
+selection of the first available nonzero is optimal. The sum
+satisfies \(F_0=1\) and
+\(F_h=F_{h-1}+(P-1)a_{\mathrm{sel}} P^{\min(h,J)-1}F_{\max(0,h-J)}\).
+For \(h\ge J\) use \eqref{eq:pressure} in the induction.
+For \(h<J\) use
+\((P-1)a_{\mathrm{sel}}(P/\lambda)^{h-1}\le
+(P-1)a_{\mathrm{sel}}(P/\lambda)^{J-1}\le\lambda-1\).
+
+\begin{lemma}[Fourier sum on selected blocks]\label{lem:sum}
+Fix \(1\le d\le\ell\), \(k=n+d\), integers \(J\ge1,\Delta_0\ge1\),
+and constants \(0<\rho_{\mathrm{sel}}<1\) and \(C_{\mathrm{sel}}>0\).
+Choose an integer depth \(K\ge2\) and an interval \(\mathcal J\)
+of integer positions in \(\{1,\ldots,K-1\}\), common to all
+\(0<f'<Q^d\) with \(Q\nmid f'\). Use the centered digits
+\(c_j(\Delta_0f')\) at depth \(K\) from Section~\ref{sec:residues}.
+Assume that for each such \(f'\) and every selection of \(g\)
+nonzero digit positions in \(\mathcal J\) with successive gaps
+at least \(J\),
+\[
+ |\widehat{\wordweight}_L(Q^{L-k}f')|\le C_{\mathrm{sel}} Z_L\rho_{\mathrm{sel}}^g .
+\]
+Suppose \(\mathcal J\) contains \(M_{\mathrm{sel}}\ge1\) disjoint good
+blocks of length \(h\) at depth \(K\) for a common cutoff
+\(E\ge\Delta_0Q^d\). For every \(1<\lambda\le P\) satisfying
+\eqref{eq:pressure} with \(a_{\mathrm{sel}}=\rho_{\mathrm{sel}}^{M_{\mathrm{sel}}}\),
+\[
+ \sum_{\substack{0<f'<Q^d\\Q\nmid f'}}|\widehat{\wordweight}_L(Q^{L-k}f')|
+ \le C_{\mathrm{sel}} Z_L\rho_{\mathrm{sel}}^{-(M_{\mathrm{sel}}-1)}(h+1)\lambda^h .
+\]
+\end{lemma}
+
+\begin{proof}
+Combine the \(M_{\mathrm{sel}}\) greedy selections in order.
+If the first chosen index of a new block is too close to the last
+retained index from an earlier block, drop it. The second index,
+if present, is at least \(J\) further along and can be kept.
+At most \(M_{\mathrm{sel}}-1\) indices are lost. The arithmetic--geometric mean
+inequality bounds \(\rho_{\mathrm{sel}}^{\sum g_J}\) by the mean of the \(M_{\mathrm{sel}}\)
+quantities \(\rho_{\mathrm{sel}}^{M_{\mathrm{sel}} g_J}\). On each block, injectivity of
+\(f'\mapsto \Delta_0 f'\) and of the centered word on the cutoff gives the
+claimed sum by \eqref{eq:pressure}.
+\end{proof}
+
+\section{Power savings for stationary constraints}\label{sec:stationary-savings}
+
+We prove Theorem~\ref{thm:weighted}. If \(0<\Lambda<1\), the
+component decomposition gives \(Z_L\ll (L+1)^{N_{\mathrm{st}}}\Lambda^L\),
+where \(N_{\mathrm{st}}\) is the number of states. Each word accounts
+for at most one seed in a half-open interval of length \(X\le Q^L\),
+so \(S_L\le Z_L\) there. For a closed interval, adding its right
+endpoint gives \(S_L\le2Z_L\). For any fixed
+\(\eta>0\), this gives the bound for every
+\(0<\kappa<-\eta\log_Q\Lambda\). The component bounds are
+effective for algebraic weights.
+
+For \(1\le\Lambda<Q\), use the grouped Fourier argument
+of Section~\ref{sec:regular-residue-criterion}. Fix the component
+itinerary of a labeled path, its crossing edges, its boundary
+vertices, and all internal stay lengths. These data determine
+class membership and the aligned blocks wholly inside a maximal
+stay. Each stay can therefore be summed over all internal paths of
+its prescribed length and endpoints. These classes partition
+the paths contributing to the weight, including when several paths
+read the same word. If there are \(N_{\mathrm{st}}\) states, there are
+\(O((L+1)^{N_{\mathrm{st}}})\) classes.
+
+Choose a sufficiently large common multiple \(J_{\mathrm g}\) of the periods
+of the maximal components. A grouped walk between two vertices of the
+same original component stays in that component, since a walk that
+leaves cannot return. Within it, every walk of length divisible by
+\(J_{\mathrm g}\) stays in the same cyclic class at grouped times.
+Thus distinct cyclic classes of the same original component have no
+directed paths between them in the grouped graph. Each is a primitive
+component with Perron root \(\Lambda^{J_{\mathrm g}}\).
+Between different original components, a path in the grouped
+graph requires a path in the original graph.
+Every positive internal \(J_{\mathrm g}\)-step entry in a maximal
+component has two distinct label words.
+Indeed, for each pair \(x,y\) in the same cyclic class,
+fix an internal path from \(x\) to the vertex of the two
+closed walks, of length \(a_x\). Insert either walk, of common
+length \(a\), and append a common path to \(y\). For every
+multiple \(J_{\mathrm g}\) of the period, the required appended
+length \(J_{\mathrm g}-a_x-a\) lies in the allowed residue class.
+Take \(J_{\mathrm g}\) large enough that this length is at least
+the threshold \(j_T\) of Section~\ref{sec:cyclic-branching} for
+every endpoint pair and maximal component. The appended path
+then exists, and the two words remain distinct. With \(m_*>0\)
+a lower bound on positive letter entries and \(M_*\) an upper
+bound on ordinary row sums, each such block has strength at
+least \((m_*/M_*)^{J_{\mathrm g}}\) by the same mass bounds as in
+Corollary~\ref{cor:primitive-weighted-asymptotic}.
+
+For a class \(U\), let \(\wordweight_{L,U}(w)\) be the total weight
+of paths in \(U\) labeled \(w\). Write \(Z_U=\widehat{\wordweight}_{L,U}(0)\)
+for its mass and \(s_U\) for its total internal stay length in smaller
+components.
+Group the \(L\) letters in aligned blocks of length \(J_{\mathrm g}\) and pad
+as in \eqref{eq:time-fourier-energy}. Use \eqref{eq:time-quadratic}
+inside maximal stays and the triangle inequality on all other
+blocks. At most \(s_U+N_{\mathrm{st}}+1\) blocks lack a contraction, accounting
+for the smaller-component stays, crossings and padding.
+Choose \(0<\mu<\Lambda\) strictly above the Perron roots of
+all smaller components, and choose the common quadratic
+contraction constant \(c>0\) small enough that
+\(\mu e^{c/4}<\Lambda\). As in \eqref{eq:reducible-class-fourier},
+with \(K=\lceil L/J_{\mathrm g}\rceil\) and \(\Delta_*\) the grouped label multiplier,
+\[
+ |\widehat{\wordweight}_{L,U}(f)|
+ \le Z_U \exp\bigl(c(s_U+N_{\mathrm{st}}+1)/4\bigr)
+       \exp\bigl(-c\mathcal E_K^{P^{J_{\mathrm g}},Q^{J_{\mathrm g}}}(\Delta_*Q^{J_{\mathrm g}K-L}f)\bigr).
+\]
+For an internal stay of length \(j\), the upper bound in
+Section~\ref{sec:cyclic-branching} is \(O(\Lambda^j)\) in a
+maximal component and \(O(\mu^j)\) in a smaller cyclic component,
+uniformly in the endpoints and \(j\). An acyclic component
+allows only a length-zero stay. Crossing and boundary weights
+give a bounded factor. Hence
+\(Z_U\ll\Lambda^{L-s_U}\mu^{s_U}\), with the bounded number
+of crossing steps absorbed into the constant. Summing gives
+\[
+ Z_L\le \sum_U Z_U e^{cs_U/4}\ll (L+1)^{N_{\mathrm{st}}}\Lambda^L.
+\]
+The arithmetic Fourier theorem then gives a fixed band with
+\[
+ \sum_{0<|f|\le Q^{\delta L}}|\widehat{\wordweight}_L(f)|
+ \ll (L+1)^{N_{\mathrm{st}}}\Lambda^L\exp(-bG(L)).
+\]
+The Selberg majorant therefore bounds the interval count by
+\(O((X/Q^L)(L+1)^{N_{\mathrm{st}}}\Lambda^L)\) for a sufficiently small fixed
+\(\eta>0\). This gives any
+\(0<\kappa<\eta(1-\log_Q\Lambda)\) after absorbing the polynomial
+factor. For algebraic weights, the root isolation and Perron
+vector computation described in Section~\ref{sec:cyclic-branching}
+identify the maximal components and give effective entry bounds.
+The support graph gives the periods, closed walks and connecting
+paths by finite searches. Positive algebraic entries and row
+sums give rational choices of \(m_*,M_*\), and root isolation
+gives a rational \(\mu\) in the required gap. These data determine
+the block length, contraction and polynomial constants. Together
+with Theorem~\ref{thm:fourier-energy}, they make the saving
+exponents, implied constants and thresholds effective.
+
+\begin{corollary}[Zero entropy]\label{cor:zero}
+If a prefix-closed regular language has largest component root
+\(\Lambda\le1\), every positive seed \(m\le X\) leaves the
+language within at most \(C\log_Q(X+2)\) steps, for an
+effective constant \(C\).
+\end{corollary}
+
+\begin{proof}
+Every component with a cycle is a simple directed cycle. Indeed,
+branching inside a strongly connected component gives two closed
+walks starting with different edges. Repeating each to a common
+length gives exponential path growth. On a cycle of length \(q\),
+a repeated label block gives \(Q^q m_{t+q}=P^q m_t+A\) with a
+fixed nonnegative integer \(A\). Put
+\(B=(P^q-Q^q)m_t+A>0\). After \(j\) repetitions the corresponding
+integer is \((P/Q)^{qj}B\), hence \(Q^{qj}\mid B\).
+The bound \(m_t\le(P/Q)^t(X+(Q-1)/(P-Q))\) follows by
+iterating the ceiling recurrence. Thus the stay in a cycle
+beginning at time \(t\) has length at most
+\(\log_Q(X+2)+t\log_Q(P/Q)+O(1)\), including the last partial
+cycle. A path can visit at most a fixed number of components.
+Iteration of the stay bound yields \(O(\log(X+2))\) total steps.
+\end{proof}
+
+The interval counts above allow nonpositive seeds. The positivity
+assumption here excludes, for example, the fixed seed \(0\) with
+word \(0^\infty\) and, in base \(3/2\), the fixed seed \(-1\) with
+word \(1^\infty\).
+
+\begin{proof}[Proof of Theorem~\ref{thm:regular}]
+Give the automaton unit transition weights. Each component of
+root \(\Lambda>1\) has a vertex with at least two outgoing internal
+edges. Otherwise it would be a simple directed cycle. Return to
+that vertex along an internal path after each edge and repeat
+the resulting closed walks to a common length. Their first
+letters differ by determinism. Thus Theorem~\ref{thm:weighted}
+applies with algebraic weights, and the weighted sum is the
+desired count.
+\end{proof}
+
+\section{Two quantitative consequences}
+
+\begin{proposition}\label{prop:43}
+In the \(4/3\) problem, the saving in
+Corollary~\ref{cor:survival} can be taken to be
+\(\kappa=3.3\cdot 10^{-19}\) with an effective constant.
+With an ineffective constant one can take \(\kappa=0.0082\)
+and extension rate \(\eta=0.0281\).
+\end{proposition}
+
+\begin{proof}
+The uniform product probability on the two letters has
+Fourier factors \(|\cos(\pi x_j^{(k)}(f'))|\).
+If \(j<k\) is a nonzero centered digit, one of the adjacent
+phases has distance at least \(1/7\) from the nearest integer.
+With \(J=2\), the selected pairs of adjacent phases are disjoint.
+Thus Lemma~\ref{lem:sum} applies with \(K=k\), \(\mathcal J=\{1,\ldots,k-1\}\),
+\(\Delta_0=1\), \(C_{\mathrm{sel}}=1\) and any
+\(\rho_{\mathrm{sel}}\ge\cos(\pi/7)\) in \((0,1)\).
+Use the parameters
+\begin{gather*}
+ B_{\mathrm{pl}}=0.7926,\quad M_{\mathrm{sel}}=24,\quad \rho_{\mathrm{sel}}=0.901,\quad \lambda=1.61043,\\
+ \theta_{\mathrm{pl}}=\frac{(1-B_{\mathrm{pl}})^{M_{\mathrm{sel}}}}{3-B_{\mathrm{pl}}+3(1-B_{\mathrm{pl}})/B_{\mathrm{pl}}},\qquad
+ \eta=\frac{\theta_{\mathrm{pl}}}{1-\theta_{\mathrm{pl}}}.
+\end{gather*}
+All terminating decimals here denote rationals.
+In Lemma~\ref{lem:placement} start at
+\(j_0=\max(1,d+1-h)\); then \(j_0+d\le(2-B_{\mathrm{pl}})d+1\).
+Iteration of \(j_{\mathrm{end}}+d\le(1-B_{\mathrm{pl}})^{-1}(j_0+d)+3\) gives the
+\(M_{\mathrm{sel}}\)-th search endpoint plus \(d\) at most
+\((1-B_{\mathrm{pl}})^{-M_{\mathrm{sel}}}(3-B_{\mathrm{pl}}+3(1-B_{\mathrm{pl}})/B_{\mathrm{pl}})d\).
+Indeed, with \(\chi=(1-B_{\mathrm{pl}})^{-1}\), the upper bound after \(M_{\mathrm{sel}}\)
+iterations is \(\chi^{M_{\mathrm{sel}}}(j_0+d)+3(\chi^{M_{\mathrm{sel}}}-1)/(\chi-1)\).
+Apply \(j_0+d\le (2-B_{\mathrm{pl}})d+1\) and \(d\ge1\).
+Since \(d\le\ell=\lfloor\eta n\rfloor\) implies \(d\le\theta_{\mathrm{pl}}k\),
+these searches end at or before \(k-d\), and hence use only \(j<k\).
+
+The equality \(\cos(3\pi/7)+\cos(4\pi/7)=0\) gives
+\((x+1)(8x^3-4x^2-4x+1)=0\) for \(x=\cos(\pi/7)\).
+Thus \(x\) is a root of the cubic.
+It is increasing on \([0.7,1]\), negative at \(0.7\),
+and positive at \(0.901\). Since \(\cos(\pi/7)>\cos(\pi/4)>0.7\),
+the bound \(\cos(\pi/7)<0.901\) follows.
+The following exact comparisons give an upper bound for
+\(\log_3\lambda\) and an upper bound for \(\sigma_\Lambda=\log_3 2\):
+\[
+ 4^{B_{\mathrm{pl}}}>3,\qquad
+ \lambda^{-1}+12\rho_{\mathrm{sel}}^{24}\lambda^{-2}\le1,\qquad
+ \lambda^{10000}<3^{4338},\qquad
+ 2^{100000}<3^{63093}.
+\]
+The pressure inequality \eqref{eq:pressure} here has slack about
+\(1.302\cdot10^{-6}\), and \(0.901-\cos(\pi/7)\) is about
+\(3.113\cdot10^{-5}\). Use the exact rational and polynomial
+comparisons above, since these margins are sensitive to rounding.
+Thus \(\sigma_\Lambda<0.63093\) and \(\log_3\lambda<0.4338\).
+In \eqref{eq:fejer}, Lemma~\ref{lem:sum} gives a contribution
+for each \(d\) bounded by a constant times
+\(2^L3^{-\ell}(h+1)\lambda^h\).
+With \(h\le B_{\mathrm{pl}}d+3\) and \(d\le\ell\), including the
+zero frequency yields
+\[
+ S_L(\mathcal I)\ll (1+\ell)^2 2^{n+\ell}3^{-\ell}
+                    \lambda^{B_{\mathrm{pl}}\ell}.
+\]
+The same estimate holds when the block length is at most
+\(B_{\mathrm{pl}}\ell+3\) for all \(d\), as used below.
+Using \(3^{n-1}<X\le3^n\) and \(\ell=\eta n+O(1)\)
+gives a saving in the exponent of \(X\) equal to
+\(\eta(1-\sigma_\Lambda-B_{\mathrm{pl}}\log_3\lambda)\)
+before absorbing the polynomial factor.
+The rational lower bound for this exponent exceeds
+ \(3.38\cdot10^{-19}\), leaving room to absorb the polynomial
+factor at the stated \(\kappa\).
+The resulting effective bounds are very large. The chosen
+\(\eta<10^{-16}\) already requires \(n>10^{16}\) for the
+selected-block estimate with \(\ell\ge1\).
+
+For the larger saving, keep \(\rho_{\mathrm{sel}}=0.901\) and use
+\(B_{\mathrm{pl}}=0.8\), \(M_{\mathrm{sel}}=44\), \(\lambda=1.111\), and \(\eta=0.0281\).
+For every frequency with \(1\le d\le\ell\) use the common cutoff
+\(3^\ell\) and length \(h=\lceil B_{\mathrm{pl}}\ell\rceil\).
+The \(M_{\mathrm{sel}}\) consecutive blocks starting at
+\(\max(1,\ell+1-h)\) all have right endpoints above \(\ell\).
+Since \(h\le\ell\), the final endpoint is
+\(\ell+1+(M_{\mathrm{sel}}-1)h\le (1+(M_{\mathrm{sel}}-1)B_{\mathrm{pl}})\ell+M_{\mathrm{sel}}\).
+It is below \(n\) for \(n\ge 10^4\), since
+\((1+(M_{\mathrm{sel}}-1)B_{\mathrm{pl}})\eta=0.99474\).
+Moreover \(K=k\le n+\ell\le2n-1\) there, and one can take
+\(\alpha_1=\eta/2,\alpha_2=\eta\) for \(d_{\mathrm{cut}}=\ell\).
+Lemma~\ref{lem:any-placement} makes these blocks good for every
+\(d\), and their indices all lie in \(\mathcal J\).
+The hypotheses hold by the exact inequalities
+\[
+ 4^4>3^5,\qquad
+ \lambda^{-1}+12\rho_{\mathrm{sel}}^{44}\lambda^{-2}\le1,\qquad
+ \lambda^{1000}<3^{96}.
+\]
+The same Fourier sum saves more than the exact rational
+lower bound \(\eta(1-0.63093-0.8\cdot0.096)=0.008212787\)
+before absorbing the polynomial factor. The numerical
+parameters and all comparisons here are explicit. The
+placement threshold, and consequently the constant obtained
+after absorbing smaller depths, are ineffective in this proof.
+
+Run \texttt{python3 reproduce\_43.py constants} to check the
+rational comparisons, including the saving exponents and
+the search endpoints. The script reports
+\emph{Selected-block proposition: exact parameter and placement
+checks passed.}
+\end{proof}
+
+\begin{corollary}[Exponential moments for block deviations]\label{cor:deviations}
+Fix \(r\ge1\) and a real function \(g\) on \(\mathcal D^r\).
+Let \(T_t\) be the de Bruijn matrix with weight
+\(\exp(t g(w))\) on the edge for each \(r\)-letter word \(w\).
+Writing \(\rho(T_t)\) for the spectral radius, for a real threshold \(a\) set
+\(s(t,a)=\log_Q\rho(T_t)-ta/\log Q\).
+If \(t>0\) and \(s(t,a)<1\), then for some \(\eta,\kappa>0\),
+the seeds in an interval of length \(X\) satisfying
+\[
+ \sum_{j=0}^{L-r}g\bigl(w_L(m)_{[j,j+r)}\bigr)\ge a(L-r+1),
+ \qquad L=n+\lfloor\eta n\rfloor,
+\]
+number \(O(X^{s(t,a)-\kappa})\). The lower-tail statement
+holds with \(t<0\) and the reversed inequality.
+\end{corollary}
+
+\begin{proof}
+Give an edge of the de Bruijn graph weight
+\(\exp(t(g(w)-a))\), retaining unit weights while reading the
+initial \(r-1\) letters. Every seed in the asserted tail then
+contributes at least one. The unique maximal component is the
+full de Bruijn graph, with positive edge weights. It has distinct
+equal-length label loops, and its root is
+\(\exp(-ta)\rho(T_t)=Q^{s(t,a)}<Q\).
+Theorem~\ref{thm:weighted} applies. The fixed initial segment
+can be encoded using transient prefix states.
+\end{proof}
+
+\input{individual_orbits}
+
+\section{Examples and limits of the estimates}
+
+\begin{example}[A stationary constraint requiring a longer replacement]
+For binary words avoiding \(010\) and \(111\), interior runs of
+\(1\)'s have length two. A single bit flip in a bi-infinite word breaks the
+constraint. The graph is primitive and has the closed walks
+\(0000\) and \(1100\) at state \(00\). Its Perron root is the
+positive root of \(\Lambda^3-\Lambda^2-1=0\). Hence
+Theorem~\ref{thm:regular} saves a power below \(\log_2\Lambda\).
+\end{example}
+
+\begin{example}[An aperiodic schedule]
+For \(Q=3\) force \(0\) at even times, and at time \(2t+1\)
+choose \(\{0,1\}\) or \(\{1,2\}\) according to the parity of
+the binary digit sum of \(t\). Odd times have length-one windows
+of strength \(1/2\). Since \(Z_L=2^{\lfloor L/2\rfloor}\),
+Theorem~\ref{thm:time} gives an effective saving relative to \(Z_n\).
+\end{example}
+
+\begin{example}[Growth and frequency are separate hypotheses]
+Allowing all digits with unit weights gives strength \(1/Q\) at
+every time but \(Z_n=Q^n\) and \(S_L([1,Q^n])=Q^n\) at every length.
+In the other direction, allow digits \(0,1\) with weight \(1/2\)
+only at times \(2^j\), and force \(0\) with weight \(1\) elsewhere.
+Then \(Z_n=1\), yet the word \(0^L\) has weight at least
+\(1/(2L)\). An interval containing the positive seed \(Q^L\)
+contains this contribution. Both schedules rule out a general
+relative power saving if the corresponding hypothesis is omitted.
+The second schedule is binary automatic in the time index.
+
+To see why a global growth rate below \(Q\) does not suffice,
+consider an unweighted automatic schedule in an integer base \(q_0\ge3\).
+Force \(0\) when the most significant base-\(q_0\) digit of the time
+is \(1\), and allow all digits otherwise. The arbitrarily long
+forced stretches \([q_0^j,2q_0^j)\) contain no windows of positive
+strength wholly inside them. On the free stretches
+\([2q_0^j,q_0^{j+1})\) the mass increases by \(Q\) at each step.
+For \(n=2q_0^j\), \(X=Q^n\) and \(0<\eta<(q_0-2)/2\), one has
+\(S_{n+\lfloor\eta n\rfloor}([1,X])=Z_n\), even though
+\(\limsup_L L^{-1}\log_Q Z_L<1\). Indeed, for \(q_0^j\le L<q_0^{j+1}\)
+with \(j\ge1\), the prefix contains at least \(q_0^{j-1}\) forced
+positions from the preceding forced stretch. Thus the global
+growth exponent is at most \(1-q_0^{-2}\).
+\end{example}
+
+\appendix
+\input{renewal_window}
+
+\section*{Disclosure of AI assistance}
+
+OpenAI Codex and Anthropic Claude Code were used to develop and review
+proofs, produce and verify computational certificates, search the
+literature, and draft and revise the manuscript.
+
+\begin{thebibliography}{99}
+
+\bibitem{AkiyamaZ}
+S. Akiyama,
+\emph{Mahler's \(Z\)-number and \(3/2\) number systems},
+Unif. Distrib. Theory \textbf{3} (2008), no.~2, 91--99.
+\href{https://pcwww.liv.ac.uk/~karpenk/JournalUDT/vol03/no2/Akiyama08-2.pdf}{Article}.
+
+\bibitem{AFS}
+S. Akiyama, C. Frougny and J. Sakarovitch,
+\emph{Powers of rationals modulo 1 and rational base number systems},
+Israel J. Math. \textbf{168} (2008), 53--91.
+\href{https://doi.org/10.1007/s11856-008-1056-4}{DOI}.
+
+\bibitem{AMS}
+S. Akiyama, V. Marsault and J. Sakarovitch,
+\emph{On subtrees of the representation tree in rational base numeration systems},
+Discrete Math. Theor. Comput. Sci. \textbf{20} (2018), no.~1, article~10.
+\href{https://doi.org/10.23638/DMTCS-20-1-10}{DOI}.
+
+\bibitem{AEV}
+M. Andrieu, S. Eliahou and L. Vivion,
+\emph{A normality conjecture on rational base number systems},
+\href{https://arxiv.org/abs/2510.11723v2}{arXiv:2510.11723v2} (2026).
+
+\bibitem{BG}
+E. Bombieri and W. Gubler,
+\emph{Heights in Diophantine Geometry},
+New Mathematical Monographs, vol.~4, Cambridge Univ. Press, 2006.
+\href{https://doi.org/10.1017/CBO9780511542879.009}{Chapter~7}.
+
+\bibitem{BourgainChang}
+J. Bourgain and M.-C. Chang,
+\emph{Exponential sum estimates over subgroups and almost subgroups of
+\(\mathbb Z_q^*\), where \(q\) is composite with few prime factors},
+Geom. Funct. Anal. \textbf{16} (2006), 327--366.
+\href{https://math.ucr.edu/~mcc/paper/122\%20NewExp.pdf}{Author's copy}.
+
+\bibitem{BLMV}
+J. Bourgain, E. Lindenstrauss, P. Michel and A. Venkatesh,
+\emph{Some effective results for \(\times a\times b\)},
+Ergodic Theory Dynam. Systems \textbf{29} (2009), 1705--1722.
+\href{https://doi.org/10.1017/S0143385708000898}{DOI}.
+
+\bibitem{CDG}
+F. R. K. Chung, P. Diaconis and R. L. Graham,
+\emph{Random walks arising in random number generation},
+Ann. Probab. \textbf{15} (1987), 1148--1165.
+\href{https://doi.org/10.1214/aop/1176992088}{DOI}.
+
+\bibitem{BugeaudBook}
+Y. Bugeaud,
+\emph{Distribution Modulo One and Diophantine Approximation},
+Cambridge Tracts in Mathematics, vol.~193, Cambridge Univ. Press, 2012.
+\href{https://www.cambridge.org/core/books/distribution-modulo-one-and-diophantine-approximation/8EF2EFF1EED4947F2114894030D9E041}{Publisher}.
+
+\bibitem{BugeaudEvertse}
+Y. Bugeaud and J.-H. Evertse,
+\emph{On two notions of complexity of algebraic numbers},
+Acta Arith. \textbf{133} (2008), 221--250.
+\href{https://arxiv.org/abs/0709.1560}{Preprint}.
+
+\bibitem{BugeaudKaneko}
+Y. Bugeaud and H. Kaneko,
+\emph{On the digital representation of smooth numbers},
+Math. Proc. Cambridge Philos. Soc. \textbf{165} (2018), 533--540.
+\href{https://doi.org/10.1017/S0305004117000640}{DOI}.
+
+\bibitem{DubickasLinear}
+A. Dubickas,
+\emph{On integer sequences generated by linear maps},
+Glasgow Math. J. \textbf{51} (2009), 243--252.
+\href{https://doi.org/10.1017/S0017089508004655}{DOI}.
+
+\bibitem{DubickasConfinement}
+A. Dubickas,
+\emph{Powers of a rational number modulo \(1\) cannot lie in a small interval},
+Acta Arith. \textbf{137} (2009), 233--239.
+\href{https://doi.org/10.4064/aa137-3-4}{DOI}.
+
+\bibitem{DM}
+A. Dubickas and M. J. Mossinghoff,
+\emph{Lower bounds for \(Z\)-numbers},
+Math. Comp. \textbf{78} (2009), 1837--1851.
+\href{https://doi.org/10.1090/S0025-5718-09-02211-X}{DOI}.
+
+\bibitem{EberhardVarju}
+S. Eberhard and P. P. Varj\'u,
+\emph{Mixing time of the Chung--Diaconis--Graham random process},
+Probab. Theory Related Fields \textbf{179} (2021), 317--344.
+\href{https://doi.org/10.1007/s00440-020-01009-1}{DOI}.
+
+\bibitem{EMS}
+P. Erd\H{o}s, C. Mauduit and A. S\'ark\"ozy,
+\emph{On arithmetic properties of integers with missing digits I:
+Distribution in residue classes},
+J. Number Theory \textbf{70} (1998), 99--120.
+\href{https://doi.org/10.1006/jnth.1998.2229}{DOI}.
+
+\bibitem{EvertseFerretti}
+J.-H. Evertse and R. G. Ferretti,
+\emph{A further improvement of the quantitative Subspace Theorem},
+Ann. of Math. \textbf{177} (2013), 513--590.
+\href{https://doi.org/10.4007/annals.2013.177.2.4}{DOI}.
+
+\bibitem{FlattoZ}
+L. Flatto,
+\emph{\(Z\)-numbers and \(\beta\)-transformations},
+in \emph{Symbolic Dynamics and Its Applications} (P. Walters, ed.),
+Contemp. Math., vol.~135, Amer. Math. Soc., Providence, RI, 1992,
+pp.~181--201.
+\href{https://doi.org/10.1090/conm/135/1185087}{DOI}.
+
+\bibitem{FLP}
+L. Flatto, J. C. Lagarias and A. D. Pollington,
+\emph{On the range of fractional parts \(\{\xi(p/q)^n\}\)},
+Acta Arith. \textbf{70} (1995), 125--147.
+\href{https://doi.org/10.4064/aa-70-2-125-147}{DOI}.
+
+\bibitem{Korobov}
+N. M. Korobov,
+\emph{Trigonometric sums with exponential functions and the distribution
+of signs in repeating decimals},
+Math. Notes \textbf{8} (1970), 831--837.
+\href{https://www.mathnet.ru/eng/mzm7012}{Article}.
+
+\bibitem{Mahler}
+K. Mahler,
+\emph{An unsolved problem on the powers of \(3/2\)},
+J. Austral. Math. Soc. \textbf{8} (1968), 313--321.
+\href{https://doi.org/10.1017/S1446788700005371}{DOI}.
+
+\bibitem{MST}
+J. F. Morgenbesser, W. Steiner and J. M. Thuswaldner,
+\emph{Patterns in rational base number systems},
+J. Fourier Anal. Appl. \textbf{19} (2013), 225--250.
+\href{https://doi.org/10.1007/s00041-012-9246-1}{DOI}.
+
+\bibitem{Stewart}
+C. L. Stewart,
+\emph{On the representation of an integer in two different bases},
+J. Reine Angew. Math. \textbf{319} (1980), 63--72.
+\href{https://doi.org/10.1515/crll.1980.319.63}{DOI}.
+
+\bibitem{Stephan}
+R. Stephan,
+\emph{Transcendence criteria for the minimal word of the rational base \(3/2\)},
+\href{https://arxiv.org/abs/2609.19007v2}{arXiv:2609.19007v2} (2026).
+
+\bibitem{companion}
+Y. Takagi,
+\emph{A power saving in the count of generalized \(Z\)-numbers},
+preprint, Zenodo.
+\href{https://zenodo.org/records/24538356}{Record 24538356}.
+\href{https://doi.org/10.5281/zenodo.24538356}{doi:10.5281/zenodo.24538356}.
+
+\bibitem{TaoCollatz}
+T. Tao,
+\emph{Almost all orbits of the Collatz map attain almost bounded values},
+Forum Math. Pi \textbf{10} (2022), e12.
+\href{https://doi.org/10.1017/fmp.2022.8}{DOI}.
+
+\bibitem{Vaaler}
+J. D. Vaaler,
+\emph{Some extremal functions in Fourier analysis},
+Bull. Amer. Math. Soc. (N.S.) \textbf{12} (1985), 183--216.
+\href{https://doi.org/10.1090/S0273-0979-1985-15349-2}{DOI}.
+
+\bibitem{Whittle}
+P. Whittle,
+\emph{Some distribution and moment formulae for the Markov chain},
+J. Roy. Statist. Soc. Ser. B \textbf{17} (1955), 235--242.
+\href{https://academic.oup.com/jrsssb/article/17/2/235/7026736}{Article}.
+
+\end{thebibliography}
+\end{document}

@@ -1,0 +1,319 @@
+\section{Local equidistribution for finite-state weights}\label{sec:fixed-ratio}
+
+\subsection{Quadratic contraction on a complete block}
+
+Let \(J_{\mathrm g}=N_0+J_*-1\). Each aligned block of \(J_{\mathrm g}\) steps contains
+a window with \(\gamma_{t_0}\ge\gamma_*\), by applying the
+hypothesis to the first \(N_0\) positions of the block. Use the grouped
+alphabet \(a(w)\) and base pair \((P',Q')=(P^{J_{\mathrm g}},Q^{J_{\mathrm g}})\)
+from Section~\ref{sec:residues}. Let \(\Delta_*\) be a common
+multiple of all nonzero absolute differences of grouped labels.
+
+For two terms of positive masses \(a,b\) and relative phase
+\(y\), rationalizing the difference of moduli gives
+\begin{equation}\label{eq:two-term-loss}
+ a+b-|a+b\e{y}|
+ =\frac{4ab\sin^2(\pi y)}{a+b+|a+b\e{y}|}
+ \ge \frac{2ab}{a+b}\sin^2(\pi y).
+\end{equation}
+
+For a complete block, write \(B_{\mathrm{ph}}(y)\) for its matrix with each
+grouped word weighted by \(\e{a(w)y}\). We claim the entrywise bound
+\begin{equation}\label{eq:time-quadratic}
+ |B_{\mathrm{ph}}(y)|\le \exp\bigl(-b_*\norm{\Delta_*y}^2\bigr)B_{\mathrm{ph}}(0),
+ \qquad b_* = 4\gamma_*/\Delta_*^2 .
+\end{equation}
+To see this, fix the exterior paths of the chosen window in the
+block. For given endpoints of the window with ordinary mass \(m>0\),
+choose the two words of masses \(a,b\ge\gamma_* m\) provided by
+the window condition. The phase is constant for each word, even
+if it labels several paths. The difference of their grouped labels
+is a nonzero integer \(\Delta_w\) with \(|\Delta_w|\mid \Delta_*\).
+Then \(\norm{\Delta_w y}\ge\norm{\Delta_*y}/\Delta_*\), and the two-term
+inequality gives a loss of at least
+\[
+ \frac{2ab}{a+b}\sin^2(\pi\Delta_w y)
+ \ge 4\gamma_* m\,\norm{\Delta_*y}^2/\Delta_*^2 .
+\]
+Use the triangle inequality for the other words and sum over
+exterior paths with their ordinary weights. This proves
+\eqref{eq:time-quadratic} using \(1-z\le e^{-z}\).
+The estimate allows arbitrary nonnegative exterior weights.
+\subsection{The time-dependent asymptotic}
+
+We prove the asymptotic in Theorem~\ref{thm:time} by estimating
+\(\widehat{\wordweight}_L(f)\) for the time-dependent word weights.
+Use the block length \(J_{\mathrm g}\) above and let
+\(K=\lceil L/J_{\mathrm g}\rceil\) and \(r_{\mathrm{pad}}=J_{\mathrm g}K-L\).
+Append \(r_{\mathrm{pad}}\) steps with identity matrix on label \(0\) and
+zero matrices on the other labels. Each original word keeps
+its weight, and the padded word has the same seed residue
+modulo \(Q^L\) by \eqref{eq:residue}. Thus the original
+Fourier coefficient at \(f\) is the padded coefficient at
+\(Q^{r_{\mathrm{pad}}}f\) modulo \(Q^{J_{\mathrm g}K}\). The padded transform groups exactly
+into \(K\) matrices over the alphabet \(a(w)\) in base
+\((P',Q')=(P^{J_{\mathrm g}},Q^{J_{\mathrm g}})\). At grouped time \(t\), the phase
+multiplying the grouped label is
+\(-x_{K-t}^{(K)}(Q^{r_{\mathrm{pad}}}f)\), with phases in this grouped base.
+
+Every full block satisfies \eqref{eq:time-quadratic}.
+Multiply the entrywise estimates over the blocks, applying
+the ordinary triangle inequality on the last block if it
+contains padding. At most one energy term is lost, of size
+at most \(1/4\). Writing \(\mathcal E_K^{P',Q'}\)
+for the energy in the grouped base gives
+\begin{equation}\label{eq:time-fourier-energy}
+ |\widehat{\wordweight}_L(f)|
+ \le e^{b_*/4}Z_L\exp\bigl(-b_*\mathcal E_K^{P',Q'}(\Delta_*Q^{r_{\mathrm{pad}}}f)\bigr).
+\end{equation}
+The ordinary matrix product has mass \(Z_L\) because the
+added steps are identities. This identity preserves the zero
+frequency even when the original final block is incomplete.
+
+For \(Z_L>0\), divide by \(Z_L\) to obtain the normalized
+Fourier coefficients of the word weights. Apply
+Proposition~\ref{prop:energy-transfer} with \(J=J_{\mathrm g}\),
+\(\Delta_{\mathrm{lab}}=\Delta_*\) and \(A=0\). This proves the uniform relative
+asymptotic. If \(Z_L=0\), the seed mass is zero.
+Since \(X/Q^L\le Q^{-\ell}\), the asymptotic gives
+\(S_L(\mathcal I)\ll Z_L Q^{-\ell}\). For the finitely many
+\(n\) below the effective asymptotic threshold, the residue
+bijection gives \(S_L(\mathcal I)\le Z_L\), since \(X\le Q^L\)
+and \(\mathcal I\) is half-open. As \(\ell\le\eta_0 n\), a
+uniform effective increase of the constant covers those cases.
+Under the additional growth bound in Theorem~\ref{thm:time} this is
+\(O(Z_n Q^{-(1-\sigma)\ell})\), which gives the stated
+saving for \(\ell=\lfloor\eta n\rfloor\).
+
+\subsection{Fixed weights}
+
+\begin{corollary}\label{cor:primitive-weighted-asymptotic}
+Consider fixed nonnegative letter matrices \(A_d\) and boundary
+vectors \(u,v\). Suppose that, after trimming as in
+Theorem~\ref{thm:weighted}, \(A=\sum_d A_d\) is primitive and that its
+labeled support has two closed walks of equal length at the same
+vertex with distinct label words. Then the asymptotic of
+Theorem~\ref{thm:time} holds for \(0\le\ell\le\eta_0 n\)
+with some \(\eta_0>0\). The constants are effective in the
+support and bounds for the positive matrix entries.
+\end{corollary}
+
+\begin{proof}
+Choose \(N\) with \(A^N\) positive and let \(a\) be the
+common length of the two walks. From any window start state
+to any window end state, choose \(N\)-step paths to and from
+the common vertex. This yields two distinct label words on
+the window of length \(J=2N+a\). Their masses are each at
+least \(m_*^J\), where \(m_*\) is a positive lower bound on
+positive entries of the letter matrices. If \(M_*\) is an
+upper bound for the row sums of \(A\), each ordinary window
+entry is at most \(M_*^J\). Thus every window of length \(J\)
+has strength at least \((m_*/M_*)^J>0\). The two distinct
+words together contribute at least \(2m_*^J\), so this
+strength bound is at most \(1/2\).
+Apply Theorem~\ref{thm:time} with \(N_0=1\).
+\end{proof}
+
+For the trimmed deterministic automaton of
+Theorem~\ref{thm:fixed-ratio}, the Perron root exceeds one,
+so some diagonal entry of \(A^a\) exceeds one for large \(a\).
+The two paths counted there have distinct words by
+determinism. Apply Corollary~\ref{cor:primitive-weighted-asymptotic}
+with unit weights to finish the proof of
+Theorem~\ref{thm:fixed-ratio}.
+
+\subsection{A local limit theorem for letter counts}\label{sec:letter-local}
+
+For a word \(w\), let \(N_d(w)\) be its number of occurrences
+of the letter \(d\in\mathcal D\). Write \(N_d(m,L)=N_d(w_L(m))\).
+
+\begin{theorem}[Local binomial asymptotic]\label{thm:letter-local}
+Fix a compact set \(C\subset(0,1)\). There are effective
+\(\eta_0,b>0\) such that, with \(n=\lceil\log_Q X\rceil\) and
+\(L=n+\ell\), \(0\le\ell\le\eta_0 n\), one has
+\[
+ \#\{m\in\mathcal I\cap\Z:N_d(m,L)=j\}
+ =\frac{X}{Q^L}\binom Lj(Q-1)^{L-j}
+  \bigl(1+O(\exp(-bG(n)))\bigr)
+\]
+uniformly for \(j/L\in C\), \(d\in\mathcal D\), and all
+half-open intervals \(\mathcal I\) of length \(X\).
+The implied constant may depend on \(P,Q,C\).
+The bandwidth and error bounds can be chosen from any positive
+lower bound for the distance of \(C\) from \(\{0,1\}\).
+\end{theorem}
+
+\begin{proof}
+For a complex number \(z\) define the polynomial
+\[
+ G_L(f;z)=\sum_{w\in\mathcal D^L} z^{N_d(w)}
+                      \e{fr_L(w)/Q^L}.
+\]
+We bound its nonzero Fourier modes on a circle \(|z|=R\)
+with \(R\) in a compact subset of \((0,\infty)\).
+Group consecutive pairs of letters in base \((P^2,Q^2)\).
+At grouped phase \(y\), the contribution of a complete block
+is the sum of \(z^{N_d(w)}\e{a(w)y}\) over its two-letter words.
+Choose any \(a\in\mathcal D\setminus\{d\}\). The words \(da\)
+and \(ad\) both have one occurrence of \(d\), so their
+relative phase is independent of the argument of \(z\).
+Their label difference is \(\Delta_d=(d-a)(P-Q)\ne0\).
+Their combined modulus is \(2R|\cos(\pi\Delta_d y)|\), while the sum
+of the moduli of all terms in the block is
+\((Q-1+R)^2\). By \eqref{eq:two-term-loss} their loss is at least
+\(4R\norm{\Delta_d y}^2\). The block sum is therefore bounded in
+modulus by
+\[
+ (Q-1+R)^2\exp\bigl(-c_*\norm{\Delta_d y}^2\bigr)
+\]
+with a uniform \(c_*>0\) from the lower bound of
+\(4R/(Q-1+R)^2\) on the chosen range of radii.
+
+Let \(K=\lceil L/2\rceil\) and \(r_{\mathrm{pad}}=2K-L\). For odd \(L\), append
+one fixed zero digit of weight one, counted only for computing
+the padded residue and excluded from the exponent \(N_d\).
+As in the proof of \eqref{eq:time-fourier-energy}, this lifts
+the frequency to \(Q^{r_{\mathrm{pad}}}f\) in the grouped base. Use the
+triangle inequality on the last block if it contains padding.
+The other blocks supply the displayed contraction and the
+one omitted energy term is at most \(1/4\). Thus
+\[
+ |G_L(f;z)|\le e^{c_*/4}(Q-1+R)^L
+ \exp\bigl(-c_*\mathcal E_K^{P^2,Q^2}(\Delta_d Q^{r_{\mathrm{pad}}}f)\bigr).
+\]
+The coefficient \([z^j]G_L(f;z)\) is the Fourier transform
+of the residue weights that select words with exactly \(j\)
+occurrences of \(d\). At \(f=0\), the coefficient is
+\(M_j=\binom Lj(Q-1)^{L-j}\). Cauchy's coefficient formula on the
+circle of radius \(R\) gives
+\[
+ \frac{|[z^j]G_L(f;z)|}{M_j}
+ \ll \frac{R^{-j}(Q-1+R)^L}{M_j}
+      \exp\bigl(-c_*\mathcal E_K^{P^2,Q^2}(\Delta_d Q^{r_{\mathrm{pad}}}f)\bigr).
+\]
+Take \(R=(Q-1)j/(L-j)\), so \(R/(Q-1+R)=j/L\).
+The radii lie in a compact subset of \((0,\infty)\), and
+\[
+ \frac{M_jR^j}{(Q-1+R)^L}
+   = \binom Lj(j/L)^j(1-j/L)^{L-j}
+   \asymp_C L^{-1/2}
+\]
+by Stirling's formula. Proposition~\ref{prop:energy-transfer} with
+\(J=2\), \(\Delta_{\mathrm{lab}}=\Delta_d\) and \(A=1/2\) now gives the stated formula,
+uniformly for the prescribed counts.
+\end{proof}
+
+For \(u=j/L\) and \(p_0=1/Q\), Stirling's formula also gives
+the equivalent precise large-deviation form
+\[
+ \frac{X\exp(-L D(u\Vert p_0))}
+      {\sqrt{2\pi L u(1-u)}}\bigl(1+O_{P,Q,C}(L^{-1})\bigr),
+ \qquad\text{where}
+\]
+\[
+ D(u\Vert p_0)=u\log\frac{u}{p_0}
+                +(1-u)\log\frac{1-u}{1-p_0}.
+\]
+In the central range \(j-Lp_0=O(\sqrt L)\), this gives the
+usual Gaussian local limit by Taylor expansion of \(D\).
+
+\subsection{Periodic and reducible automata}\label{sec:cyclic-branching}
+
+We use the following uniform bounds for a cyclic irreducible
+nonnegative matrix \(T\) with Perron root \(\lambda_T>0\) and
+period \(p_T\). If \(\mathbf v>0\) is a right Perron vector, then
+\((T^j)_{xy}\le (v_x/v_y)\lambda_T^j\) for every \(j\ge0\),
+by \(T^j\mathbf v=\lambda_T^j\mathbf v\). For a lower bound, find a multiple
+\(j_T\) of \(p_T\) at which \(T^{j_T}\) has positive entries
+within each cyclic class. The search terminates because
+\(T^{p_T}\) restricted to each cyclic class is primitive.
+Set
+\[
+ a_T=\min_{(T^{j_T})_{xy}>0}
+       \frac{(T^{j_T})_{xy}}{\lambda_T^{j_T}v_x}.
+\]
+For \(j\ge j_T\) in the allowed residue for \(x,y\), every
+vertex reached from \(x\) in \(j-j_T\) steps is in the cyclic
+class of \(y\). In the product \(T^{j-j_T}T^{j_T}\), summing
+over those vertices gives
+\((T^j)_{xy}\ge a_T v_x\lambda_T^j\).
+Taking minima and maxima over the finitely many components
+and vertices makes the constants uniform. With algebraic
+entries, compute the period and power supports from the
+graph, isolate the Perron root among the roots of the
+characteristic polynomial, and solve \(T\mathbf v=\lambda_T\mathbf v\)
+with a fixed positive normalization. These operations also
+give effective bounds on the constants and thresholds.
+
+\begin{corollary}\label{cor:cyclic-branching}
+Let \(\mathcal L\) be recognized by a partial deterministic
+automaton. Suppose every strongly connected component of its
+trimmed graph that contains a directed cycle has Perron root
+strictly greater than one. Then the uniform interval
+asymptotic of Theorem~\ref{thm:fixed-ratio} holds
+for \(0\le\ell\le\eta_0 n\) with some effective \(\eta_0>0\).
+In particular an irreducible automaton of Perron root greater
+than one may have any period.
+\end{corollary}
+
+\begin{proof}
+If the trimmed graph has no cycle, the language has bounded
+word length and both counts vanish for large \(L\).
+Otherwise, the lower bound above and \(\lambda_T>1\) give
+an effective common threshold \(j_{\mathrm b}\). For every
+length at least \(j_{\mathrm b}\), each pair of vertices
+joined by an internal walk of that length is joined by at
+least two.
+
+Let \(N_{\mathrm{cmp}}\) be the number of components and take
+\(J_{\mathrm g}>N_{\mathrm{cmp}}(j_{\mathrm b}+1)\). A walk of length \(J_{\mathrm g}\) crosses at most
+\(N_{\mathrm{cmp}}-1\) component boundaries. Therefore it contains a stay
+of length at least \(j_{\mathrm b}\) in a cyclic component. Replace
+that internal stay by another walk of the same length and
+endpoints. Determinism ensures the words on the two walks
+from the common starting state are distinct. Consequently
+every positive entry of the ordinary block matrix of length
+\(J_{\mathrm g}\) counts at least two distinct words. Since the entry is
+at most \(Q^{J_{\mathrm g}}\), every length-\(J_{\mathrm g}\) window satisfies the
+hypothesis of Theorem~\ref{thm:time} with strength \(Q^{-J_{\mathrm g}}\).
+\end{proof}
+
+For deterministic automata the condition in the corollary
+characterizes the existence of a fixed length \(J_{\mathrm g}\) at which
+every positive block entry contains two distinct words.
+In fact a strongly connected cyclic component of root one
+is a directed simple cycle. To see this, any branching
+within a strongly connected component gives two closed walks
+with different first edges, hence two different walks of the
+same length after taking powers. Concatenating them gives
+exponential growth. On a simple cycle there is exactly one
+internal walk of each length from a fixed state, and a walk
+that leaves the component cannot return. Thus some positive
+entry has just one word at every length.
+
+The asymptotic itself also holds for some graphs with such
+a component. For instance, over \(\{0,1\}\), take the union of
+the language avoiding \(11\) and \(1^*\). The former has a
+primitive presentation and its length-\(L\) count is
+\(F_{L+2}\). For \(L\ge2\) the latter adds one word, hence at
+most one seed in an interval of length \(X\le Q^L\).
+For sufficiently small \(\eta_0>0\), the primitive main term
+\(XF_{L+2}/Q^L\) grows as a positive power of \(X\) throughout
+\(0\le\ell\le\eta_0n\), so this contribution is absorbed
+by the relative error. A trim deterministic presentation
+of the union has a simple cyclic component after the prefix
+\(11\).
+
+
+There is also a necessary growth condition for a prescribed
+positive extension rate \(\eta\). If the maximal Perron root is
+\(\Lambda\ge1\), the component decomposition gives
+\(|\mathcal L_L|=O(L^{N_{\mathrm{cmp}}}\Lambda^L)\).
+At \(\ell=\lfloor\eta n\rfloor\), if
+\(\log_Q\Lambda<\eta/(1+\eta)\), then
+\(X|\mathcal L_L|/Q^L\) tends to zero. On any infinite
+subsequence of nonempty lengths the main term is positive,
+and no integer count can be asymptotic to it. In particular,
+a language of polynomial growth cannot have the relative
+asymptotic at a fixed positive extension rate on such a
+subsequence.

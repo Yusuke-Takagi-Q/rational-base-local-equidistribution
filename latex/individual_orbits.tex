@@ -1,0 +1,227 @@
+\section{Disagreements with periodic words on individual orbits}
+\label{sec:individual-orbits}
+
+The non-eventual periodicity of minimal words follows from
+\cite[Proposition~26]{AFS} and also from Dubickas's result on
+rounded linear iterations \cite[Theorem~2 and the remark
+following it]{DubickasLinear}, since
+\(\lceil Pm/Q\rceil=\lfloor Pm/Q+(Q-1)/Q\rfloor\) for integers
+\(m\). Dubickas also gives a lower bound for the block complexity
+of the digit words of rational ceiling orbits
+\cite[Theorem~3]{DubickasLinear}. In base \(3/2\), Stephan bounds
+the length of a repeated block by the logarithm of the difference
+between the corresponding orbit values \cite[Theorem~4.7]{Stephan}.
+The same divisibility argument gives an elementary logarithmic
+lower bound on the number of disagreements. The result below
+improves that bound by a factor of order
+\(\log\log N/\log\log\log N\), uniformly over the stated shifts.
+
+\begin{theorem}[Disagreements with shifts]\label{thm:individual-orbit}
+Fix a positive integer seed \(m\). There are an effective
+constant \(c>0\) depending only on \(P,Q\) and an effective
+threshold \(N_0(P,Q,m)\) such that for \(N\ge N_0(P,Q,m)\)
+and all integers \(1\le h\le\sqrt N\),
+\[
+ \#\{0\le t<N-h:d_{t+h}\ne d_t\}\ge cG(N).
+\]
+In particular, the Hamming distance from \(w_N(m)\) to
+every word of length \(N\) and period \(h\le\sqrt N\)
+is at least \(cG(N)/2\). When \(Q=2\), each of the two letters
+occurs at least \(cG(N)/2\) times in \(w_N(m)\).
+\end{theorem}
+
+\begin{proof}
+Put \(\beta=P/Q\), \(B_t=m_{t+h}-m_t\), and \(e_t=d_{t+h}-d_t\).
+The orbit is strictly increasing from any positive seed, so
+\(B_t>0\). Subtract the two ceiling recurrences, using
+\(Qm_{t+1}=Pm_t+d_t\), to obtain
+\begin{equation}\label{eq:orbit-difference}
+ QB_{t+1}=PB_t+e_t,\qquad |e_t|\le Q-1,\qquad
+ B_t\le C_m\beta^{t+h},
+\end{equation}
+where the upper bound follows from \(B_t\le m_{t+h}\) and
+iteration of \(m_{j+1}\le\beta m_j+(Q-1)/Q\), with
+\(C_m=m+(Q-1)/(P-Q)\). We count the nonzero \(e_t\) in \([0,N-h)\).
+
+For the elementary bound, if \(e_t=0\) throughout \([a,b)\), then
+\(Q^{b-a}\mid B_a\) by \eqref{eq:orbit-difference} and coprimality.
+Consequently \((b-a)\log Q\le \log C_m+(a+h)\log\beta\).
+With \(a\ge\lceil\sqrt N\rceil\ge h\), this inequality rules out
+an entirely zero interval \([a,Ma)\) for any fixed integer
+\(M>1+2\log_Q\beta\) and all sufficiently large \(N\).
+There are \(\gg\log N\) disjoint full intervals of this form
+before \(N-h\), uniformly in \(h\le\sqrt N\).
+
+\smallskip
+\noindent\emph{Grouping the nonzero terms on one scale.}
+Choose an integer \(M\) and a rational \(0<\xi<1/2\) with
+\[
+ \mu:=(M-1-\xi)\log Q-(2+\xi)\log\beta-\xi\log P>0 .
+\]
+Use full scales \([J,MJ)\) with \(J=M^s\lceil\sqrt N\rceil\),
+\(s\ge0\), and \(MJ\le N-h\). Since \(N-h\ge N/2\) and
+\(\lceil\sqrt N\rceil\le2\sqrt N\), their number satisfies
+\[
+ S=\left\lfloor\log_M\frac{N-h}{\lceil\sqrt N\rceil}\right\rfloor
+ \ge \frac{\log N}{4\log M}
+\]
+for all effectively sufficiently large \(N\), uniformly in \(h\).
+For \(2\le R\le\log\log N\),
+we bound the number of scales containing at most \(R\) nonzero \(e_t\).
+
+Fix such a scale and put the marker \(J\) together with its
+nonzero positions in increasing order, counting \(J\) only
+once. There are at most \(R\) gaps in this list. Choose a prime
+\(p\mid P\), write \(\alpha=v_p(P)\), and choose an integer
+\(T\ll_{P,Q}R\) with \(R\log_p P<\alpha T/4\).
+Set \(d_*=\xi J/(2(R+1)T^{R+1})\). One of the \(R+1\)
+ranges \([T^i d_*,T^{i+1}d_*)\), \(0\le i\le R\),
+contains no gap length. Write it as \([d,Td)\).
+Join consecutive positions when their gap is less than \(d\).
+All groups together have total span at most \(Rd\le \xi J/2\),
+and successive groups are separated by at least \(Td\).
+Let \(a\) be one plus the last position of the group containing
+\(J\), and put \(b=MJ\). For large \(J\),
+\(a\le(1+\xi)J\). The remaining groups have first and last
+positions \(u_i,v_i\), \(1\le i\le g\), in order.
+
+Iterating \eqref{eq:orbit-difference} gives
+\[
+ \sum_{i=0}^g W_i=Q^{b-a}B_b,\qquad
+ W_0=P^{b-a}B_a,\qquad W_i=Q^{u_i-a}P^{b-1-v_i}C_i ,
+\]
+where, for \(1\le i\le g\),
+\[
+ C_i=\sum_{t=u_i}^{v_i} e_t Q^{t-u_i}P^{v_i-t}.
+\]
+Since \(e_{u_i}\ne0\) and \(|e_{u_i}|<Q\), reduction modulo \(Q\)
+gives \(C_i\not\equiv0\pmod Q\), even when \(Q\) is composite.
+Also \(|C_i|\le C P^{v_i-u_i}\) with
+\(C=(Q-1)/(1-Q/P)>1\), by summing a geometric series.
+If \(g=0\), integrality forces
+\(Q^{b-a}\mid B_a\). This is impossible for large \(J\), since
+\(b-a\ge(M-1-\xi)J\), \(a+h\le(2+\xi)J\), and the growth bound
+in \eqref{eq:orbit-difference} gives \(B_a<Q^{b-a}\).
+
+\smallskip
+\noindent\emph{Subspace cover and scale count.}
+Use the coordinate forms on \(W\) at infinity and at the primes
+dividing \(P\). At the primes dividing \(Q\) replace the first
+coordinate form by the sum of all coordinates. The forms have
+rational coefficients of height one and determinant one.
+The absolute product of the forms is at most
+\begin{equation}\label{eq:orbit-local-product}
+ B_a Q^{-(b-a)}\prod_{i=1}^g |C_i|
+ \le C_m C^g e^{-\mu J}\le e^{-c_0J}
+\end{equation}
+with \(c_0>0\) depending only on \(P,Q\). Indeed the factors over
+\(P\) cancel the displayed powers of \(P\) in the coordinates,
+and those over \(Q\) supply \(Q^{-(b-a)}\) from the sum and cancel
+the powers \(Q^{u_i-a}\). For the last inequality use the choice
+of \(M,\xi\), the growth bound, and
+\(\sum_i(v_i-u_i)\le \xi J/2\). The bounded factor \(C_m C^g\)
+is absorbed for large \(N\), since \(J\ge\sqrt N\) and
+\(R\ll\log\log N\).
+
+For consecutive groups, \(v_{i+1}-v_i\ge Td\) and
+\(v_p(C_{i+1})\le (Rd)\log_p P+\log_p C\).
+Since \(p\nmid Q\), subtracting the coordinate valuations gives
+\[
+ v_p(W_i)-v_p(W_{i+1})
+ \ge \alpha Td-(Rd)\log_p P-\log_p C
+ \ge \alpha Td/2
+\]
+when \(\log_p C\le\alpha Td/4\).
+For the initial pair, use \(v_p(B_a)\ge0\) and
+\(v_1+1-a\ge Td\) to obtain the same bound.
+For \(J\ge\log\max(C,C_m)\), the growth bound gives
+\(|W_0|\le e^{C_2J}\) with
+\(C_2=1+(2+\xi)\log\beta+M\log P\).
+For \(i\ge1\), use \(Q<P\) to get
+\(|W_i|\le CP^{b-1-a}\le e^{C_2J}\).
+The coordinate bounds and the adjacent valuation gaps give
+\begin{equation}\label{eq:orbit-valuation-gaps}
+ c_R J\le v_p(W_i)-v_p(W_j)\le C_1J\quad(i<j),
+ \qquad c_R=\frac{\alpha T d_*}{2J}.
+\end{equation}
+Here one can take \(C_1=C_2/\log p\), and
+\(1/c_R\le\exp(O_{P,Q}(R\log(2R)))\).
+
+Divide out the coordinate gcd to obtain the primitive vector
+\(W'\). This preserves \eqref{eq:orbit-valuation-gaps}
+and can only decrease the product in \eqref{eq:orbit-local-product}
+by the product formula. The height \(H\) of \(W'\) satisfies
+\(p^{c_R J}\le H\le \exp(C_2J)\). The lower bound uses
+\(v_p(W'_0)\ge c_RJ\) since \(W'_1\) is a nonzero integer.
+At the finite places the primitive local sup norm is one and
+all forms have absolute value at most one. At infinity the
+normalized coordinate forms have absolute value at most one.
+The normalized product is at most \(H^{-(g+1)-\epsilon}\)
+for some fixed rational \(0<\epsilon\le\min(1,c_0/C_2)\).
+
+Use the finite grid in the proof of
+Lemma~\ref{lem:deleted-separation} to round the local exponents.
+In each dimension \(g+1\le R+1\) there are
+\(\exp(O_{P,Q}(R\log(2R)))\) grid points, since there are
+a fixed number of places, \(O(R)\) forms, and \(O(R^2)\)
+choices per exponent. In dimension \(g+1\) the forms are
+fixed by the base, have coefficient height and degree one,
+and are at most \(2(g+1)\) in number. The determinant norm
+is one at each place, and the primitive vector is rational,
+so its Galois conjugates coincide. After rounding, the
+sum of the nonpositive exponents is \(-(g+1)-\epsilon/2\).
+The quantitative Subspace Theorem
+\cite[Theorem~3.1]{EvertseFerretti} gives a cover by
+\(\exp(O_{P,Q}(R\log(2R)))\) rational proper subspaces in total,
+with height cutoff at most \(\exp(O_{P,Q}(R\log(2R)))\).
+In each dimension this cover is the union over all grid
+choices, common to all scales and shifts for a fixed \(R\).
+The height cutoff and number of subspaces are effective.
+
+Apply Lemma~\ref{lem:valuation-gap-scales} with
+\eqref{eq:orbit-valuation-gaps}. The least positive integer
+\(s_R\) with \(M^{s_R}>C_1/c_R\) is \(O_{P,Q}(R\log(2R))\).
+The lemma bounds the scale count per subspace by
+\(s_R\binom{g+1}{2}\).
+
+\smallskip
+\noindent\emph{Summing over scales.}
+Take \(R=\lfloor a_0\log\log N/\log\log\log N\rfloor\)
+with a sufficiently small effective \(a_0>0\).
+More explicitly, choose \(A=A(P,Q)\) so that
+\(\exp(AR\log(2R))\) bounds \(J/(Td_*)\), \(c_R^{-1}\),
+the height cutoff, and the total scale count obtained by
+summing the per-subspace bound over the finite cover.
+Take \(a_0\le1/(4A)\). Since
+\(R\log(2R)\le2a_0\log\log N\) for sufficiently large \(N\),
+all four bounds are at most \((\log N)^{1/2}\).
+In particular \(Td_*\) and \(c_RJ\) are at least
+\(\sqrt{N/\log N}\), which eventually gives the required
+valuation gap and puts the height above the cutoff.
+The scale count is now at most \((\log N)^{1/2}<S/2\).
+Since also \(R\ge(a_0/2)\log\log N/\log\log\log N\)
+for large \(N\), summation over the remaining scales gives
+at least \(a_0G(N)/(16\log M)\) nonzero terms.
+
+In these cutoff calculations the shift enters only through
+\(N-h\ge N/2\) and \(a+h\le(2+\xi)J\). The seed enters
+through \(C_m\) in \eqref{eq:orbit-difference}. In particular
+the factor \(C_m C^R\) in \eqref{eq:orbit-local-product} is
+absorbed by imposing \(\log C_m+R\log C\le c_*\sqrt N\),
+where one may take \(c_*>0\) smaller than half
+the margin in the choice of \(M,\xi\). This and the other
+size requirements give a computable threshold independent of \(h\).
+
+If \(v\) is a word of length \(N\) and period \(h\), then
+\(\mathbf1_{d_{t+h}\ne d_t}\le
+\mathbf1_{d_t\ne v_t}+\mathbf1_{d_{t+h}\ne v_{t+h}}\)
+for \(0\le t<N-h\). The two sums range over
+\([0,N-h)\) and \([h,N)\), so each mismatch is counted at
+most twice. With \(Q=2\) and \(h=1\), every
+disagreement uses both letters, and each occurrence is used
+at most twice.
+\end{proof}
+
+The theorem gives no positive frequency bound for a prescribed
+letter in general. In the \(4/3\) problem, disagreements can
+occur in a word using only \(0,1\).

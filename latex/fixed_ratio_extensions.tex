@@ -1,0 +1,603 @@
+\subsection{Joint block counts}\label{sec:block-types}
+
+Fix \(r\ge1\) and count overlapping blocks of length \(r\) in
+a word of length \(L\). There are \(k=L-r+1\) block positions.
+For \(e\in\mathcal D^r\), let \(j_e\) be the prescribed count of
+\(e\), and let \(M_L(\vec j)\) count all words having these
+counts. Write \(S_L(\mathcal I;\vec j)\) for the number of
+seeds in \(\mathcal I\) with such a word.
+
+\begin{theorem}[Local asymptotic for block counts]\label{thm:block-types}
+Fix \(r\ge1\) and \(\epsilon>0\).
+There are effective \(\eta_0,b>0\) such that, for
+\(n=\lceil\log_Q X\rceil\), \(L=n+\ell\), and \(0\le\ell\le\eta_0n\),
+\[
+ S_L(\mathcal I;\vec j)
+ =\frac{X M_L(\vec j)}{Q^L}
+       \bigl(1+O_{P,Q,r,\epsilon}(\exp(-bG(n)))\bigr).
+\]
+This is uniform over half-open intervals of length \(X\) and
+integer vectors with \(\sum_e j_e=k\) and \(j_e\ge\epsilon k\)
+for every \(e\). When the prescribed counts are impossible,
+both sides are zero. For \(r=1\), the coefficient is
+\(M_L(\vec j)=L!/\prod_{d\in\mathcal D}j_d!\).
+\end{theorem}
+
+\begin{proof}
+The directed de Bruijn graph has vertices \(\mathcal D^{r-1}\).
+The edge \(e\) goes from its prefix of length \(r-1\) to its
+suffix of that length and emits its last letter. For \(r=1\),
+there is one vertex and \(Q\) distinct labeled loops.
+The initial \(r-1\) letters specify the start vertex, and
+the remaining letters are read along a path. Thus words
+of the desired type correspond exactly to walks using each
+edge \(e\) exactly \(j_e\) times. Write \(j_v=\sum_{e:v\to *}j_e\)
+and let \(j_v^-\) be the corresponding incoming total.
+The full-support condition \(j_e\ge\epsilon k\) ensures
+that every edge is present for \(k>0\). The degree equations
+for a trail from \(s\) to \(t\) are
+\[
+ j_v-j_v^-=\mathbf1_{v=s}-\mathbf1_{v=t}\qquad\text{for all }v.
+\]
+They hold either with all differences zero and \(s=t\), or
+with one surplus and one deficit. The construction below
+also proves sufficiency in the full-support case.
+
+\smallskip
+\noindent\emph{A polynomial lower bound for the tilted coefficient.}
+Put \(p_e=j_e/j_v\) for an edge leaving \(v\). Then each row sums
+to one and \(p_e\ge\epsilon\), since \(j_v\le k\).
+Fix \(s,t\) satisfying the degree equations. The de Bruijn
+graph is strongly connected, and every edge is available.
+Choose a directed spanning in-arborescence rooted at \(t\).
+For example, from each \(v\ne t\) choose an edge \(e_v\)
+that decreases the directed distance to \(t\). For \(r=1\)
+the tree consists only of its root.
+For each \(v\), arrange its multiset of outgoing edge types
+in a list of length \(j_v\); require that \(e_v\) be last
+when \(v\ne t\). Starting at \(s\), consume the first unused
+edge in the current list until the walk stops. If it stops
+at \(x\) before all edges are read, the remaining edge counts
+have imbalance \(\mathbf1_{v=x}-\mathbf1_{v=t}\). Since
+there is no unused outgoing edge at \(x\), this forces \(x=t\).
+The unused edges are then balanced. A vertex with any unused
+outgoing edge still has its tree edge unused. Its parent
+consequently has an unused incoming edge and, by balance,
+an unused outgoing edge. Following the tree would force an
+unused outgoing edge at \(t\), a contradiction. Thus every
+choice of lists gives a full trail ending at \(t\), and the
+lists can be recovered from the trail. The same imbalance
+calculation applies when \(s=t\), giving a full circuit from
+the chosen root.
+
+The fraction of lists at \(v\ne t\) having the prescribed
+last type is
+\[
+ \frac{(j_v-1)!}{(j_{e_v}-1)!\prod_{e:v\to *,\,e\ne e_v}j_e!}
+ \bigg/\frac{j_v!}{\prod_{e:v\to *}j_e!}
+ =\frac{j_{e_v}}{j_v}=p_{e_v}.
+\]
+Multiply the resulting count by the common weight
+\(\vec p^{\vec j}=\prod_e p_e^{j_e}\).
+For each of the \(V=Q^{r-1}\) vertices, Stirling's bounds give
+\[
+ \frac{j_v!}{\prod_{e:v\to *}j_e!}\prod_{e:v\to *}p_e^{j_e}
+ \gg_Q\frac{\sqrt{j_v}}{\prod_{e:v\to *}\sqrt{j_e}}
+ \ge j_v^{-(Q-1)/2}\ge k^{-(Q-1)/2}.
+\]
+There are \(Q\) outgoing edge types, so multiplying this
+bound over the \(V\) vertices yields
+\begin{equation}\label{eq:block-type-saddle}
+ M_L(\vec j)\vec p^{\vec j}
+ \ge \epsilon^{V-1}
+     \prod_v
+       \left(\frac{j_v!}{\prod_{e:v\to *}j_e!}
+                    \prod_{e:v\to *}p_e^{j_e}\right)
+ \gg_{Q,r,\epsilon} k^{-V(Q-1)/2}.
+\end{equation}
+For an exact
+Markov transition-count formula, see Whittle~\cite{Whittle}.
+
+\smallskip
+\noindent\emph{Cancellation on the full coefficient torus.}
+Set
+\[
+ G_L(f;\vec z)
+ =\sum_w\prod_e z_e^{N_e(w)}\e{fr_L(w)/Q^L}.
+\]
+Use the torus \(|z_e|=p_e\). In the de Bruijn graph, choose
+two closed walks at one vertex whose first edges are different:
+take two outgoing edges and return along paths in the strongly
+connected graph. If these walks are \(U,V'\), then \(UV'\)
+and \(V'U\) use the same edges with the same multiplicities.
+Their first emitted letters differ because distinct outgoing
+edges at a vertex emit distinct letters.
+The graph is primitive: from each vertex to each
+other vertex there are paths of every length at least \(r-1\)
+(and for \(r=1\) there is just one vertex). Add common paths
+of a fixed length \(N\ge\max(1,r-1)\) before and after
+the two concatenations, for each choice of endpoints.
+We obtain a fixed window length \(J_{\mathrm g}=2N+|U|+|V'|\).
+For every pair of endpoints the added paths preserve equality
+of the edge counts and distinctness of the emitted words.
+The two monomials in \(\vec z\) are therefore identical, so
+their quotient of phases is entirely the Fourier phase of
+their grouped label difference. Each word has modulus at least
+\(\epsilon^{J_{\mathrm g}}\).
+
+Group the \(L\) letter positions into blocks of length \(J_{\mathrm g}\),
+padding the last block by fixed zero digits with weight one
+as in \eqref{eq:time-fourier-energy}. Omit from the contraction
+the bounded number of blocks meeting the initial \(r-1\) letters
+or the padding. On every other block the equal-monomial pair
+gives the estimate \eqref{eq:time-quadratic}, with the ordinary
+matrix built from probabilities \(p_e\). In detail, fix a
+common multiple \(\Delta_{\mathrm{lab}}\) of the nonzero grouped
+label differences. For Fourier phase parameter \(y\), the
+two-term inequality \eqref{eq:two-term-loss} gives absolute
+loss at least
+\(4\epsilon^{J_{\mathrm g}}\norm{\Delta_{\mathrm{lab}}y}^2/
+\Delta_{\mathrm{lab}}^2\).
+The ordinary entry mass is at most one by stochasticity,
+so the relative loss is at least as large. Thus the
+quadratic contraction holds with
+\(c=4\epsilon^{J_{\mathrm g}}/\Delta_{\mathrm{lab}}^2\),
+uniformly in the torus arguments and the prescribed counts.
+Multiplying the entrywise inequalities, the comparison mass at frequency
+zero is \(Q^{r-1}\), since there are that many initial prefixes
+of unit weight and subsequent transitions are stochastic.
+At most \(\lceil(r-1)/J_{\mathrm g}\rceil+1\) terms are omitted,
+each at most \(1/4\). They only change the multiplicative
+constant. With \(K=\lceil L/J_{\mathrm g}\rceil\), grouping
+and the padding factor \(Q^{J_{\mathrm g}K-L}\) give, uniformly
+on the torus,
+\[
+ |G_L(f;\vec z)|\ll
+ \exp\bigl(-c\mathcal E_K^{P^{J_{\mathrm g}},Q^{J_{\mathrm g}}}
+              (\Delta_{\mathrm{lab}}Q^{J_{\mathrm g}K-L}f)\bigr)
+\]
+for an effective \(c>0\). Apply the multivariate Cauchy coefficient
+formula, integrating each variable on its own circle. The
+extracted weights are indicators, and their zero Fourier coefficient
+is \(M_L(\vec j)\). The extraction costs a factor
+\(1/\vec p^{\vec j}\), so after normalization
+\eqref{eq:block-type-saddle} bounds the prefactor by a fixed power
+of \(L+1\). Proposition~\ref{prop:energy-transfer} gives the
+assertion uniformly over the specified count vectors.
+\end{proof}
+
+\subsection{Block frequencies for most seeds}\label{sec:typical-blocks}
+
+\begin{corollary}[Block frequencies for most seeds]\label{cor:typical-blocks}
+For each \(r\ge1\) there is an effective \(\eta>0\), depending
+only on \(P,Q,r\), with the following property. Set
+\(L(m)=\lfloor(1+\eta)\log_Q m\rfloor\). For every \(\epsilon>0\)
+there is an effective \(\kappa>0\) such that, apart from
+\(O_{P,Q,r,\epsilon}(X^{1-\kappa})\) seeds \(1\le m\le X\),
+one has \(L(m)\ge r\) and
+\[
+ \left|\frac{N_e(w_{L(m)}(m))}{L(m)-r+1}-Q^{-r}\right|
+ \le\epsilon
+ \qquad\text{for every } e\in\mathcal D^r.
+\]
+Here \(N_e(w)\) counts the overlapping occurrences of \(e\) in \(w\).
+\end{corollary}
+
+\begin{proof}
+Fix \(e\in\mathcal D^r\), put \(p=Q^{-r}\), and give a word
+weight \(\exp(tN_e(w))\) for \(|t|\le1\). Read the first
+\(r-1\) letters with unit weights and then use the de Bruijn
+graph, with weight \(\exp(t)\) on edge \(e\) and weight one on
+the other edges. In the stationary part, the same two
+equal-length words through each pair of endpoints as in
+Corollary~\ref{cor:primitive-weighted-asymptotic} give a
+window strength bounded below uniformly in \(e,t\). Each
+positive edge weight is at least \(\exp(-1)\) and each row sum
+is at most \(Q\exp(1)\). The first \(r-1\) positions can be absorbed
+into the bounded-gap hypothesis of Theorem~\ref{thm:time}.
+Choose \(0<\eta\le1\) in its uniform range.
+
+For a uniformly random length-\(L\) word \(W\), let \(N_L=L-r+1\)
+be the number of block positions.
+The indicators of an occurrence of \(e\) at positions in a
+fixed residue modulo \(r\) are independent Bernoulli
+variables of mean \(p\). The log moment generating function
+of a centered Bernoulli variable has zero value and first
+derivative at zero, and second derivative at most \(1/4\)
+under every real tilt. Applying this bound within each
+residue and H\"older's inequality across the \(r\) residues gives
+\[
+ \mathbb E\exp\bigl(t(N_e(W)-N_Lp)\bigr)
+ \le \exp(N_Lr t^2/8).
+\]
+Indeed, if one residue contains \(N_{L,a}\) positions, its
+factor in H\"older's inequality is bounded by
+\(\exp(N_{L,a}(rt)^2/(8r))\).
+The zero-frequency mass of the automaton is \(Q^L\) times
+the uncentered moment. By Theorem~\ref{thm:time}, the sum of
+centered exponential weights over an interval of length
+\(X\) is consequently \(O(X\exp(N_Lr t^2/8))\) for
+\(L=n+\lfloor\eta n\rfloor\). For any \(0<\alpha\le1\),
+apply the exponential Markov bound with
+\(t=\alpha/r\) and \(t=-\alpha/r\) to the two tails.
+The number of seeds with \(|N_e-N_Lp|>\alpha N_L\) is
+\[
+ O\bigl(X\exp(-7\alpha^2 N_L/(8r))\bigr).
+\]
+Taking the union over \(e\) gives \(O(X^{1-\kappa})\) for
+some effective \(0<\kappa<1\).
+
+For \(Q^{j-1}\le m<Q^j\), apply this bound on \([0,Q^j)\)
+with \(L_j=\lfloor(1+\eta)j\rfloor\) and
+\(\alpha=\min(\epsilon/2,1/2)\). Since \(0<j-\log_Qm\le1\)
+and \(\eta\le1\), the two floor arguments differ by at most
+two, so \(0\le L_j-L(m)\le2\). Deleting at most two letters
+changes any normalized block count by \(O(1/L_j)\).
+For all sufficiently large \(j\), any seed failing the asserted
+bound at \(L(m)\) thus lies in the exceptional set at \(L_j\).
+Summing \(O(Q^{j(1-\kappa)})\) over the relevant shells proves
+the claim, with the finitely many smaller seeds absorbed
+into the constant.
+\end{proof}
+
+\subsection{A residue-class criterion for general regular languages}
+\label{sec:regular-residue-criterion}
+
+Let the graph of a partial deterministic automaton be trimmed to
+states on an accepting path. Call a strongly connected component
+branching if its Perron root exceeds one. A cyclic component that
+does not branch is a simple directed cycle, as in
+Section~\ref{sec:cyclic-branching}. Choose a common multiple \(J_{\mathrm g}\)
+of all cyclic component periods, taking \(J_{\mathrm g}=1\) if
+there are no cyclic components. Any further multiple may be used.
+We say that a residue class modulo \(J_{\mathrm g}\) is productive if some
+accepting path of that length residue visits a branching component.
+
+\begin{theorem}[Regular languages by length residue]\label{thm:regular-residues}
+There are effective \(\eta_0,b>0\), uniform over the productive
+residue classes, such that for \(n=\lceil\log_Q X\rceil\),
+\(L=n+\ell\) in that class, and \(0\le\ell\le\eta_0 n\), uniformly
+over half-open intervals of length \(X\),
+\[
+ \#\{m\in\mathcal I\cap\Z:w_L(m)\in\mathcal L_L\}
+ =\frac{X|\mathcal L_L|}{Q^L}\bigl(1+O(\exp(-bG(n)))\bigr).
+\]
+Every sufficiently large length in a productive class admits an
+accepting path. In a nonproductive class, \(|\mathcal L_L|\) is
+at most polynomial in \(L\), and the relative asymptotic fails
+along any sequence of nonempty lengths in that class with
+\(\ell\ge\gamma n\) for a fixed \(\gamma>0\). Thus the uniform relative asymptotic on
+\(0\le\ell\le\eta_0 n\) holds for some \(\eta_0>0\) if and
+only if every length residue with infinitely many nonempty
+lengths is productive. Empty lengths give a zero identity.
+The same criterion governs each sufficiently small fixed
+positive rate \(\ell=\lfloor\eta n\rfloor\).
+These conditions are decidable from the automaton.
+\end{theorem}
+
+\begin{proof}
+Enlarge \(J_{\mathrm g}\) by a multiple, if necessary, so that in each
+branching component every positive entry of its internal
+adjacency matrix to the power \(J_{\mathrm g}\) is at least two.
+The lower bound in Section~\ref{sec:cyclic-branching} gives
+an effective common threshold for this choice.
+We use this value of \(J_{\mathrm g}\) for grouping and for length residues.
+To see how the criterion behaves under refinement, fix an
+accepting path of length \(L_0\) visiting a branching component
+of period \(p\), and a vertex it visits in that component.
+At that vertex one can insert a closed walk of every sufficiently
+large length divisible by \(p\), by the cyclic Perron bound.
+Since \(p\) divides the original modulus, every sufficiently
+large length congruent to \(L_0\) modulo that modulus is
+realized by a path visiting the same component. In particular
+every refined residue inside that productive residue is
+productive. A residue with no such path has no productive
+refinement.
+
+\smallskip
+\noindent\emph{A decomposition and a quadratic bound.}
+Partition accepting paths according to their sequence of
+components, their crossing edges, their initial and final
+vertices, and the exact lengths of all stays in the components.
+All boundary vertices of the stays are then fixed.
+These data also determine precisely which aligned full blocks
+lie inside a branching stay. Replacing any stay by an internal
+path with the prescribed endpoints and length leaves the class
+unchanged.
+The condensation graph is acyclic, so a path cannot return to
+a component after leaving it. The sequence therefore has at
+most \(N_{\mathrm{cmp}}\) entries, where \(N_{\mathrm{cmp}}\) is
+the total number of components. The exact-length
+classes are disjoint, and there are at most \(O((L+1)^{N_{\mathrm{cmp}}})\)
+of them. For a class \(U\), write \(\wordweight_{L,U}(w)\) for the
+number of its paths labeled \(w\), and \(Z_U=\widehat{\wordweight}_{L,U}(0)\)
+for its total path count. Write \(s_U\) for the total number of internal steps in its
+simple cyclic components.
+
+Group the word positions in aligned blocks of length \(J_{\mathrm g}\)
+and use identity padding of the final block as in
+\eqref{eq:time-fourier-energy}. Each aligned full block that
+lies entirely within a branching stay contracts by
+\eqref{eq:time-quadratic}, since every positive internal
+entry admits two distinct words each of relative mass at
+least \(Q^{-J_{\mathrm g}}\).
+Use arbitrary entrywise triangle bounds on the other blocks,
+retaining the imposed crossing edges and boundary vertices.
+Every such block either meets a crossing edge, lies in a
+simple cyclic stay, or contains padding. Acyclic components
+have no internal edges. There are at most \(s_U+N_{\mathrm{cmp}}+1\)
+blocks without contraction. Replacing the quadratic contraction
+constant by any smaller \(c>0\), and using that an omitted
+squared phase is at most \(1/4\), bounds the transform.
+With \(K=\lceil L/J_{\mathrm g}\rceil\), the bound is
+\begin{equation}\label{eq:reducible-class-fourier}
+ |\widehat{\wordweight}_{L,U}(f)|
+ \le Z_U\exp\bigl(c(s_U+N_{\mathrm{cmp}}+1)/4\bigr)
+       \exp\bigl(-c\mathcal E_K^{P^{J_{\mathrm g}},Q^{J_{\mathrm g}}}(\Delta_*Q^{J_{\mathrm g}K-L}f)\bigr).
+\end{equation}
+Here \(\Delta_*\) is a fixed common multiple of the nonzero
+differences of labels of length-\(J_{\mathrm g}\) grouped words.
+The entrywise comparison holds with the same endpoints of
+every constrained segment, so the ordinary product is exactly
+\(Z_U\). The phase in the second exponential is independent
+of the exact lengths of the stays.
+
+\smallskip
+\noindent\emph{Summing the cost of omitted blocks.}
+If there is no branching component, there are no productive
+residues, and the simple-cycle analysis below applies to every
+length. Otherwise let
+\(\lambda_* >1\) be the smallest Perron root of all branching
+components. Take \(c\) small enough that \(e^{c/4}<\lambda_*\).
+For this step, group the exact-length classes into finitely
+many families by retaining the crossing data and the stay
+lengths modulo \(J_{\mathrm g}\), but allowing the exact lengths to vary.
+For a family visiting a branching component, let \(\lambda\)
+be the largest Perron root among the components visited by its
+paths. This value is fixed within the family.
+The internal path count of a stay of length \(j\) in
+a component of Perron root \(\lambda_C>1\) is \(O(\lambda_C^j)\),
+by the uniform upper bound in Section~\ref{sec:cyclic-branching}.
+A simple cyclic stay has at most one
+internal path, so after multiplication by \(e^{cj/4}\) it is
+bounded by \(\lambda^j\). Acyclic stays have length zero.
+Multiplying and summing over exact-length classes in the family
+gives
+\[
+ \sum_{U\,\text{in the family}} Z_U e^{cs_U/4}
+      \ll (L+1)^{N_{\mathrm{cmp}}}\lambda^L .
+\]
+For each feasible family, fix one admissible stay length
+in each component, with total length \(L_{\mathrm{ref}}\)
+including the crossing edges. Choose one visited component
+of root \(\lambda\), using any one if there is a tie.
+For large \(L\equiv L_{\mathrm{ref}}\pmod{J_{\mathrm g}}\),
+add \(L-L_{\mathrm{ref}}\) to the stay in that component
+and keep every other stay unchanged. Its endpoints are fixed
+and the increment is divisible by its period. The lower bound
+in Section~\ref{sec:cyclic-branching} gives at least
+\(c_1\lambda^L\) accepting paths for this choice, with
+\(c_1>0\) effective since the other stay lengths and all
+crossing edges are fixed. The initial admissible stay
+lengths can be found by reachability with length tracked modulo
+\(J_{\mathrm g}\). Taking the minimum of the lower constants
+and the maximum of the thresholds over feasible families makes
+the estimate uniform. This proves eventual
+nonemptiness and bounds the sum with the omitted-block
+factor by \(O((L+1)^{N_{\mathrm{cmp}}})\) times the ordinary path count
+in the family. There are only finitely many families.
+
+Let \(Z_{\mathrm{br}}(L)\) be the total count of accepting paths
+visiting a branching component. Sum \eqref{eq:reducible-class-fourier}
+over these classes using the preceding comparison. After division
+by \(Z_{\mathrm{br}}(L)\), the resulting bound has the form
+\eqref{eq:transfer-hypothesis} with \(J=J_{\mathrm g}\),
+\(\Delta_{\mathrm{lab}}=\Delta_*\) and \(A=N_{\mathrm{cmp}}\).
+Proposition~\ref{prop:energy-transfer} gives the uniform
+interval count for the branching paths, with zero frequency
+\(Z_{\mathrm{br}}(L)\).
+
+Accepting paths that visit no branching component follow only
+simple cyclic or acyclic
+components. Their number is \(O((L+1)^{N_{\mathrm{cmp}}})\), because the
+crossing data have finitely many choices and a stay of given
+length and endpoints has at most one path. Each contributes
+at most once in a half-open interval of length \(X\le Q^L\).
+On productive residues \(Z_{\mathrm{br}}(L)\gg\lambda_*^L\)
+for large \(L\). The main term satisfies
+\[
+ \frac{X Z_{\mathrm{br}}(L)}{Q^L}
+ \gg \lambda_*^n(\lambda_*/Q)^\ell .
+\]
+Since \(\lambda_*\le Q\), this grows exponentially in \(n\),
+uniformly for \(0\le\ell\le\eta_0 n\), once \(\eta_0\) is
+chosen to satisfy
+\(\eta_0(\log Q-\log\lambda_*)<\log\lambda_*\)
+as well as the Fourier bandwidth restriction.
+The simple-path contribution to both the count and its main
+term is therefore absorbed in the relative error.
+In a nonproductive class only the polynomial count is
+available. If \(\ell\ge\gamma n\) for a fixed \(\gamma>0\),
+then \(L\le(1+\gamma^{-1})\ell\). Along nonempty lengths
+the putative main term is positive and satisfies
+\[
+ \frac{X|\mathcal L_L|}{Q^L}
+ \ll (L+1)^{N_{\mathrm{cmp}}}Q^{-\ell}
+ \ll_\gamma (\ell+1)^{N_{\mathrm{cmp}}}Q^{-\ell}\longrightarrow0.
+\]
+For large \(n\) even the asserted upper bound for the integer
+count would be less than one, whereas the relative lower bound
+would force it to be positive. Thus the relative asymptotic
+fails on every such sequence.
+
+To see the necessity for a uniform statement on
+\(0\le\ell\le\eta_0 n\), for any sequence of nonempty lengths
+\(L\) in a nonproductive residue choose
+\(n=\lceil L/(1+\eta_0/2)\rceil\) and \(X=Q^n\).
+The ceiling gives \((1+\eta_0/2)(n-1)<L\le(1+\eta_0/2)n\).
+Hence for all sufficiently large \(n\),
+\[
+ \frac{\eta_0}{4}n\le \ell=L-n\le\frac{\eta_0}{2}n .
+\]
+These lengths are in the asserted range and satisfy the
+obstruction above with \(\gamma=\eta_0/4\).
+For the fixed-rate version, an infinite nonproductive class
+has an accepting walk in the class meeting a simple cycle.
+Inserting circuits of length \(J_{\mathrm g}\) gives every sufficiently
+large length in that class. If \(0<\eta<1/(J_{\mathrm g}+1)\), the
+runs of consecutive integers \(n\) on which
+\(\lfloor\eta n\rfloor\) is constant have length at least \(J_{\mathrm g}\).
+On each run the lengths \(n+\lfloor\eta n\rfloor\) are
+consecutive, so they encounter every residue infinitely often.
+Thus an infinite nonproductive class also obstructs
+the asymptotic at every such fixed rate.
+
+For decidability, use the finite graph of states augmented
+by length modulo \(J_{\mathrm g}\) and a flag recording whether a
+branching component has been visited.
+Reachability tests productivity, and an accessible cycle
+from which the specified accepting state can be reached
+tests infinite nonemptiness in that residue.
+All thresholds on productive residues can be obtained
+from this finite decomposition, effective
+Perron--Frobenius bounds and the arithmetic Fourier theorem.
+\end{proof}
+
+For a binary example, take the union of words beginning in
+\(0\) with an arbitrary suffix of even length, and the language
+\(10(00)^*\). The odd lengths are productive and carry
+\(2^{L-1}\) words. Each positive even length carries just
+one word. Thus the largest Perron root is \(2\), yet the
+relative asymptotic at positive extension rates fails at even
+lengths.
+
+\subsection{The depth range for the 4/3 survival count}
+
+\subsubsection{The range suggested by the main term}
+
+When \(\ell=\lfloor\eta n\rfloor\), the main term has order
+\(X^{s_{4/3}-\eta(1-s_{4/3})}\). Write
+\(\eta_*=s_{4/3}/(1-s_{4/3})\). For \(\eta>\eta_*\), the main
+term tends to zero and a uniform relative asymptotic is
+impossible by integrality. At \(\eta=\eta_*\), choose
+\(X=3^n/2\), so that \(n=\lceil\log_3 X\rceil\). The main term is
+\(\tfrac12(3/2)^{\eta_*n-\lfloor\eta_*n\rfloor}\in[1/2,3/4)\),
+which also prevents a relative asymptotic for an integer count.
+A natural conjecture for this alphabet is that
+the uniform asymptotic holds for all fixed
+\(0<\eta<\eta_*=1.7095\ldots\).
+
+Table~\ref{tab:finite-survival-ratios} gives finite examples
+with \(X=3^n\). Generate all \(2^L\) surviving residues by
+\eqref{eq:residue}, sort them, and count in windows of length
+\(3^n\) on the cyclically extended list. A maximum is attained
+with a survivor at the left endpoint. A minimum is attained
+immediately after a survivor leaves the window. This covers
+all integer starts, and all real starts give counts of this
+form because the window length is an integer. The first three
+rows use \(\ell=\lfloor n/4\rfloor\), and the last three use
+\(\ell=\lfloor 0.57n\rfloor\). All six rows lie outside the depth
+range certified in Section~\ref{sec:explicit-43-rate}. The examples
+illustrate the finite-depth behavior at the two tested rates.
+The range near \(\eta_*\) is outside these scans.
+The accompanying source runs this computation with
+\texttt{reproduce\_43.py intervals}.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{cccc}
+\hline
+\(n\) & \(\ell\) & Minimum ratio & Maximum ratio \\
+\hline
+12 & 3 & 0.9797 & 1.0226 \\
+16 & 4 & 0.9895 & 1.0101 \\
+18 & 4 & 0.9977 & 1.0024 \\
+16 & 9 & 0.9433 & 1.0588 \\
+18 & 10 & 0.9529 & 1.0530 \\
+19 & 10 & 0.9622 & 1.0498 \\
+\hline
+\end{tabular}
+\caption{Extremes of the survival count divided by \(2^{n+\ell}/3^\ell\)
+over all starts in base \(4/3\). All six depths exceed the explicitly
+certified range. The counts are exact and the ratios are rounded.}
+\label{tab:finite-survival-ratios}
+\end{table}
+
+\subsubsection{An explicit extension rate in base 4/3}\label{sec:explicit-43-rate}
+
+One rate allowed by the Fourier proof in this subsection is
+\(\eta=\exp(-\exp(6\cdot10^{14}))\). We give the parameter
+choices since the losses in this bound arise at several stages.
+
+In Lemma~\ref{lem:fixed-entropy} use
+\(\varepsilon=\pi^2/4\), \(\lambda=1/100\), and \(B_{\mathrm{sep}}=10^5\).
+These satisfy the two representative-cost inequalities since
+\(C'_3<8\), \(\log R\le2\log(R/2)\) for \(R\ge4\), and
+\(R_0\ge4\). In the deleted-interval proof use \(M_{\mathrm{geo}}=8\),
+\(\xi=1/16\), \(R_{\mathrm{sep}}=10^9\), \(T=10R_{\mathrm{sep}}\), and \(p=2\). The
+constant \(c\) in the local product bound can be \(1/2\),
+and one can use \(H_{\mathrm{proj}}\le e^{25J_{\mathrm{sc}}}\), \(C_1=100\), and
+\(\epsilon_{\mathrm{ST}}=1/100\) for the normalized product
+in the subspace argument.
+Indeed, the exponential margin in the local product is
+\((8-\xi)\log(4/3)-(1+\xi)\log 4>1/2\), and the
+partial sums are bounded by \(12^{8J_{\mathrm{sc}}}<e^{25J_{\mathrm{sc}}}\).
+The normalized successive differences are bounded in
+magnitude by \(2H_{\mathrm{proj}}\), which gives \(C_1=100\) at \(p=2\).
+Here \(\log(1/c_1)<3\cdot10^{10}\), so \(q_*=10^{11}\)
+suffices in Lemma~\ref{lem:valuation-gap-scales}.
+
+Use grid denominator \(2000R_{\mathrm{sep}}\) with exponent parameter
+\(\epsilon_{\mathrm{ST}}/2\) in the systems of inequalities.
+There are at most
+\((2000R_{\mathrm{sep}}(R_{\mathrm{sep}}+1)+1)^{3R_{\mathrm{sep}}}<\exp(2\cdot10^{11})\) grid
+points in each dimension, and the bound in
+\cite[Theorem~3.1]{EvertseFerretti} is less than
+\(\exp(10^{10})\) per point in dimensions \(2\le s\le R_{\mathrm{sep}}\).
+The height cutoff is less than \(\exp(5\cdot10^{12})\).
+Consequently \(U_*<\exp(10^{12})\).
+For \(h\ge\exp(\exp(10^{13}))\) one has
+\(S\ge(\log h)/10\) and \(\nu+I\le 99B_{\mathrm{sep}}\log h\)
+under the small-energy assumption. The first bound follows
+from \(S\ge(\tfrac12\log h-\log2)/\log8-1\).
+Consequently \(99B_{\mathrm{sep}}\log h+1\le(R_{\mathrm{sep}}/2-1)S\), and
+\(S/2>U_*\). The two ratios \(J_{\mathrm{sc}}/d_*\) and \(1/c_1\)
+are at most \(\exp(3\cdot10^{10})\). In particular
+\(\sqrt h\,\exp(-3\cdot10^{10})\) exceeds
+\(h^{1/4}+99B_{\mathrm{sep}}\log h\) at the stated cutoff and for larger \(h\).
+The lower bound \(2^{c_1\sqrt h}/2\) also exceeds the height
+cutoff there.
+Thus \(\exp(\exp(10^{13}))\)
+is an upper bound for the deleted-interval threshold at this \(B_{\mathrm{sep}}\).
+
+We may take \(R_0=4^{\lceil \exp(10^{14})\rceil}\).
+It satisfies the list and hole bounds in
+Lemma~\ref{lem:fixed-entropy} and \(R_0/2\ge h_0(4,3,B_{\mathrm{sep}})\).
+For example, for \(R\ge R_0\) both \(\log R\) and
+\(2^{1/4}B_{\mathrm{sep}}\) are at most \(R^{1/16}\), giving
+\(B_{\mathrm{sep}}\log(R/2)R^{1/8}\le (R/2)^{1/4}\).
+Since \(\log R_0<\exp(2\cdot10^{14})\), we may use
+\(\zeta=\exp(-3\cdot10^{14})\) and \(\beta_{\mathrm G}=\exp(-4\cdot10^{14})\)
+in Lemma~\ref{lem:fixed-prediction}, with \(c_3>1/100\) in
+\eqref{eq:fixed-rare-entropy}. For the partition sum choose
+\(C_{\mathrm{cl}}=8\), \(R_{\mathrm{cl}}=\lceil\exp(5\cdot10^{14})\rceil\),
+and \(\Delta=8^{-3(R_{\mathrm{cl}}+1/2)}\). This gives the
+required clean block count \(R_{\mathrm{cl}}\). Their placement
+fits for large \(k\) since the search endpoints are at most
+\(2C_{\mathrm{cl}}^{R_{\mathrm{cl}}}(\lceil\Delta k\rceil+1)\) and
+\(2C_{\mathrm{cl}}^{R_{\mathrm{cl}}}\Delta<1/2\).
+With \(a=\lfloor\beta_{\mathrm G}R_{\mathrm{cl}}/\pi^2\rfloor\) and
+\(\theta=3/4\), we have \(a\ge1\) and
+\(2000\cdot3(3/4)^a/\beta_{\mathrm G}<1/12\).
+Indeed \(a>\exp(10^{14})/20\) and \(\log(4/3)>1/4\), so
+the logarithm of the left side is at most
+\(\log(6000)+4\cdot10^{14}-a/4<-\log12\).
+This gives the prediction condition in
+Table~\ref{tab:fixed-ratio-parameters}, using
+\(C'_{4,3}\le8\log_3(4)(1+2(4+3)^2)<2000\)
+from \eqref{eq:prediction-initial} and the shift range.
+Finally set \(\delta=\Delta/4\). Then
+\(-\log(\delta/2)=[3(R_{\mathrm{cl}}+1/2)+1]\log8\)
+is less than \(\exp(6\cdot10^{14})\), so
+\(\eta<\delta/2\). The script \texttt{reproduce\_43.py constants}
+checks selected rational and logarithmic inequalities used above.
